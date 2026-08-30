@@ -2,10 +2,11 @@ package com.versus.user;
 
 import com.versus.auth.SecretGuard;
 import com.versus.auth.TokenService;
-import org.springframework.core.env.Environment;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.event.ApplicationEnvironmentPreparedEvent;
+import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -16,24 +17,32 @@ import java.time.Duration;
 public class UserServiceApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(UserServiceApplication.class, args);
+        SpringApplication app = new SpringApplication(UserServiceApplication.class);
+        app.addListeners(secretGuardCheck());
+        app.run(args);
     }
 
     /**
-     * Fails the boot rather than the deployment. Runs before anything serves traffic.
+     * Fails the boot rather than the deployment.
+     *
+     * <p>This deliberately is NOT a bean. As a bean it ran in whatever order Spring
+     * chose, which put it behind Flyway — so on a machine with no database reachable
+     * the app died on the connection and this check never ran at all. A guard that
+     * only fires when the database happens to be up is not a guard.
+     *
+     * <p>ApplicationEnvironmentPreparedEvent is the first moment the config files and
+     * environment variables have been read but no bean exists yet. Nothing can be
+     * ordered ahead of it.
      */
-    @Bean
-    SecretGuardCheck secretGuardCheck(Environment env,
-                                      @Value("${versus.auth.jwt-secret}") String jwt,
-                                      @Value("${versus.internal.api-key}") String internal) {
-        SecretGuard.verify(env.matchesProfiles("prod"), java.util.List.of(
-                new SecretGuard.NamedSecret("JWT_SECRET", jwt, 32),
-                new SecretGuard.NamedSecret("INTERNAL_API_KEY", internal, 16)));
-        return new SecretGuardCheck();
-    }
-
-    /** Marker bean; exists only so the check above runs at startup. */
-    static class SecretGuardCheck {
+    static ApplicationListener<ApplicationEnvironmentPreparedEvent> secretGuardCheck() {
+        return event -> {
+            var env = event.getEnvironment();
+            SecretGuard.verify(env.matchesProfiles("prod"), java.util.List.of(
+                    new SecretGuard.NamedSecret(
+                            "JWT_SECRET", env.getProperty("versus.auth.jwt-secret"), 32),
+                    new SecretGuard.NamedSecret(
+                            "INTERNAL_API_KEY", env.getProperty("versus.internal.api-key"), 16)));
+        };
     }
 
     @Bean
