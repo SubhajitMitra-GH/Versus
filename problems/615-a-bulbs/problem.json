@@ -1,0 +1,22 @@
+{
+  "slug": "615-a-bulbs",
+  "title": "Bulbs",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1099,
+  "publicTestCount": 2,
+  "privateTestCount": 21,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "615_A. Bulbs",
+    "url": "https://codeforces.com/problemset/problem/615/A"
+  }
+}

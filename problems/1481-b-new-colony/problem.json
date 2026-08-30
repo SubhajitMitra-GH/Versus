@@ -1,0 +1,24 @@
+{
+  "slug": "1481-b-new-colony",
+  "title": "New Colony",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "greedy",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2754,
+  "publicTestCount": 1,
+  "privateTestCount": 14,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1481_B. New Colony",
+    "url": "https://codeforces.com/problemset/problem/1481/B"
+  }
+}

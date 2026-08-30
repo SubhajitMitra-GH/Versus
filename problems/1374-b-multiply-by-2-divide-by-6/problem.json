@@ -1,0 +1,22 @@
+{
+  "slug": "1374-b-multiply-by-2-divide-by-6",
+  "title": "Multiply by 2, divide by 6",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1304,
+  "publicTestCount": 1,
+  "privateTestCount": 1,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1374_B. Multiply by 2, divide by 6",
+    "url": "https://codeforces.com/problemset/problem/1374/B"
+  }
+}

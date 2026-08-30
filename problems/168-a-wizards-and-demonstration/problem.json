@@ -1,0 +1,23 @@
+{
+  "slug": "168-a-wizards-and-demonstration",
+  "title": "Wizards and Demonstration",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2154,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "168_A. Wizards and Demonstration",
+    "url": "https://codeforces.com/problemset/problem/168/A"
+  }
+}

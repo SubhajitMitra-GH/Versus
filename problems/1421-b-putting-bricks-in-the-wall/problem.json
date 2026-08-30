@@ -1,0 +1,23 @@
+{
+  "slug": "1421-b-putting-bricks-in-the-wall",
+  "title": "Putting Bricks in the Wall",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "constructive algorithms",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2662,
+  "publicTestCount": 1,
+  "privateTestCount": 6,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1421_B. Putting Bricks in the Wall",
+    "url": "https://codeforces.com/problemset/problem/1421/B"
+  }
+}

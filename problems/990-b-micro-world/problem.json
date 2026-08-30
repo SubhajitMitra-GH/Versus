@@ -1,0 +1,23 @@
+{
+  "slug": "990-b-micro-world",
+  "title": "Micro-World",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "greedy",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2087,
+  "publicTestCount": 3,
+  "privateTestCount": 15,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "990_B. Micro-World",
+    "url": "https://codeforces.com/problemset/problem/990/B"
+  }
+}

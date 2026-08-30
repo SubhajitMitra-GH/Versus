@@ -1,0 +1,24 @@
+{
+  "slug": "166-a-rank-list",
+  "title": "Rank List",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "binary search",
+    "implementation",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2681,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "166_A. Rank List",
+    "url": "https://codeforces.com/problemset/problem/166/A"
+  }
+}

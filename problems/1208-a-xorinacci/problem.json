@@ -1,0 +1,22 @@
+{
+  "slug": "1208-a-xorinacci",
+  "title": "XORinacci",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 964,
+  "publicTestCount": 1,
+  "privateTestCount": 5,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1208_A. XORinacci",
+    "url": "https://codeforces.com/problemset/problem/1208/A"
+  }
+}

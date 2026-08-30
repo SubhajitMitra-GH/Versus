@@ -1,0 +1,23 @@
+{
+  "slug": "1140-b-good-string",
+  "title": "Good String",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1889,
+  "publicTestCount": 1,
+  "privateTestCount": 4,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1140_B. Good String",
+    "url": "https://codeforces.com/problemset/problem/1140/B"
+  }
+}

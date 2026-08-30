@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      # Order matters: the first matching route wins, so specific paths come before the
+      # catch-all that serves the UI.
+      routes:
+        - id: auth-and-users
+          uri: ${USER_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/auth/**,/api/users/**
+
+        - id: problems-and-submissions
+          uri: ${JUDGE_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/problems/**,/api/submissions/**
+
+        # The WebSocket. Spring Cloud Gateway upgrades this automatically as long as the
+        # route matches; no extra configuration needed.
+        - id: duel-websocket
+          uri: ${DUEL_SERVICE_WS_URL:ws://localhost:8082}
+          predicates:
+            - Path=/ws/**
+
+        # Everything else — the duel API and the UI itself.
+        - id: duel-and-ui
+          uri: ${DUEL_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/**
+
+      # Defaults to "*" for local development; set CORS_ORIGINS to the real origin in
+      # production so another site cannot drive this API using a visitor's session.
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: ${CORS_ORIGINS:*}
+            allowedMethods: [GET, POST, PUT, DELETE, OPTIONS]
+            allowedHeaders: "*"
+            allowCredentials: false
+
+      default-filters:
+        # Per-IP rate limit, applied to everything. Without it, one script can grind
+        # through password guesses or flood the judge with submissions. Redis holds the
+        # counters so the limit is shared if a second gateway is ever added.
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: ${RATE_LIMIT_PER_SECOND:20}
+            redis-rate-limiter.burstCapacity: ${RATE_LIMIT_BURST:40}
+            key-resolver: "#{@clientIpKeyResolver}"
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+
+server:
+  port: ${PORT:8080}
+  # Behind a load balancer or reverse proxy, the client's real IP arrives in
+  # X-Forwarded-For. Without this every request looks like it came from the proxy and
+  # the rate limiter throttles all users as if they were one.
+  forward-headers-strategy: framework
+
+logging:
+  level:
+    com.versus: INFO

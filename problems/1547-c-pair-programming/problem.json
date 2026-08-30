@@ -1,0 +1,23 @@
+{
+  "slug": "1547-c-pair-programming",
+  "title": "Pair Programming",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "greedy",
+    "two pointers"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 500000,
+  "descriptionChars": 2824,
+  "publicTestCount": 1,
+  "privateTestCount": 1,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1547_C. Pair Programming",
+    "url": "https://codeforces.com/problemset/problem/1547/C"
+  }
+}

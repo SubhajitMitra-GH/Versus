@@ -1,0 +1,22 @@
+{
+  "slug": "155-a-i-love-username",
+  "title": "I_love_%username%",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2006,
+  "publicTestCount": 2,
+  "privateTestCount": 22,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "155_A. I_love_%username%",
+    "url": "https://codeforces.com/problemset/problem/155/A"
+  }
+}

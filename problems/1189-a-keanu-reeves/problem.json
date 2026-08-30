@@ -1,0 +1,22 @@
+{
+  "slug": "1189-a-keanu-reeves",
+  "title": "Keanu Reeves",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2235,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1189_A. Keanu Reeves",
+    "url": "https://codeforces.com/problemset/problem/1189/A"
+  }
+}

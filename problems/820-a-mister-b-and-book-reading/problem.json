@@ -1,0 +1,22 @@
+{
+  "slug": "820-a-mister-b-and-book-reading",
+  "title": "Mister B and Book Reading",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1580,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "820_A. Mister B and Book Reading",
+    "url": "https://codeforces.com/problemset/problem/820/A"
+  }
+}

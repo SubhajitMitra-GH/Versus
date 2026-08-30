@@ -1,0 +1,23 @@
+{
+  "slug": "1000-a-codehorses-t-shirts",
+  "title": "Codehorses T-shirts",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "greedy",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2100,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1000_A. Codehorses T-shirts",
+    "url": "https://codeforces.com/problemset/problem/1000/A"
+  }
+}

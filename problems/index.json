@@ -1,0 +1,1520 @@
+[
+  {
+    "slug": "630-a-again-twenty-five",
+    "title": "Again Twenty Five!",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "number theory"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 715,
+    "publicTestCount": 1,
+    "privateTestCount": 4
+  },
+  {
+    "slug": "918-a-eleven",
+    "title": "Eleven",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 951,
+    "publicTestCount": 2,
+    "privateTestCount": 16
+  },
+  {
+    "slug": "1230-a-dawid-and-bags-of-candies",
+    "title": "Dawid and Bags of Candies",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1066,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "339-a-helpful-maths",
+    "title": "Helpful Maths",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "greedy",
+      "implementation",
+      "sortings",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1070,
+    "publicTestCount": 3,
+    "privateTestCount": 18
+  },
+  {
+    "slug": "615-a-bulbs",
+    "title": "Bulbs",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1099,
+    "publicTestCount": 2,
+    "privateTestCount": 21
+  },
+  {
+    "slug": "764-a-taymyr-is-calling-you",
+    "title": "Taymyr is calling you",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1145,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "513-a-game",
+    "title": "Game",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "constructive algorithms",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1158,
+    "publicTestCount": 2,
+    "privateTestCount": 18
+  },
+  {
+    "slug": "673-a-bear-and-game",
+    "title": "Bear and Game",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1158,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1325-b-copycopycopycopycopy",
+    "title": "CopyCopyCopyCopyCopy",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "greedy",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1297,
+    "publicTestCount": 1,
+    "privateTestCount": 8
+  },
+  {
+    "slug": "854-a-fraction",
+    "title": "Fraction",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "constructive algorithms",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1315,
+    "publicTestCount": 3,
+    "privateTestCount": 23
+  },
+  {
+    "slug": "1060-a-phone-numbers",
+    "title": "Phone Numbers",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1339,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "381-a-sereja-and-dima",
+    "title": "Sereja and Dima",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "greedy",
+      "implementation",
+      "two pointers"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1401,
+    "publicTestCount": 2,
+    "privateTestCount": 10
+  },
+  {
+    "slug": "1443-a-kids-seating",
+    "title": "Kids Seating",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "constructive algorithms",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1486,
+    "publicTestCount": 1,
+    "privateTestCount": 6
+  },
+  {
+    "slug": "1398-a-bad-triangle",
+    "title": "Bad Triangle",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "geometry",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1500,
+    "publicTestCount": 1,
+    "privateTestCount": 11
+  },
+  {
+    "slug": "1152-a-neko-finds-grapes",
+    "title": "Neko Finds Grapes",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "greedy",
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1512,
+    "publicTestCount": 3,
+    "privateTestCount": 17
+  },
+  {
+    "slug": "1392-b-omkar-and-infinity-clock",
+    "title": "Omkar and Infinity Clock",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1535,
+    "publicTestCount": 1,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "294-a-shaass-and-oskols",
+    "title": "Shaass and Oskols",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1587,
+    "publicTestCount": 2,
+    "privateTestCount": 10
+  },
+  {
+    "slug": "157-a-game-outcome",
+    "title": "Game Outcome",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1690,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1043-a-elections",
+    "title": "Elections",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1739,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "931-a-friends-meeting",
+    "title": "Friends Meeting",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "greedy",
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1900,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1236-a-stones",
+    "title": "Stones",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force",
+      "greedy",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1920,
+    "publicTestCount": 1,
+    "privateTestCount": 7
+  },
+  {
+    "slug": "268-a-games",
+    "title": "Games",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2005,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "155-a-i-love-username",
+    "title": "I_love_%username%",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2006,
+    "publicTestCount": 2,
+    "privateTestCount": 22
+  },
+  {
+    "slug": "1382-a-common-subsequence",
+    "title": "Common Subsequence",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "brute force"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2011,
+    "publicTestCount": 1,
+    "privateTestCount": 7
+  },
+  {
+    "slug": "835-a-key-races",
+    "title": "Key races",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2096,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1189-a-keanu-reeves",
+    "title": "Keanu Reeves",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2235,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1408-a-circle-coloring",
+    "title": "Circle Coloring",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "constructive algorithms"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2251,
+    "publicTestCount": 1,
+    "privateTestCount": 1
+  },
+  {
+    "slug": "248-a-cupboards",
+    "title": "Cupboards",
+    "difficulty": "UNKNOWN",
+    "rating": 800,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2536,
+    "publicTestCount": 1,
+    "privateTestCount": 6
+  },
+  {
+    "slug": "1208-a-xorinacci",
+    "title": "XORinacci",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 964,
+    "publicTestCount": 1,
+    "privateTestCount": 5
+  },
+  {
+    "slug": "870-a-search-for-pretty-integers",
+    "title": "Search for Pretty Integers",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1111,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "977-b-two-gram",
+    "title": "Two-gram",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1217,
+    "publicTestCount": 2,
+    "privateTestCount": 20
+  },
+  {
+    "slug": "1374-b-multiply-by-2-divide-by-6",
+    "title": "Multiply by 2, divide by 6",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1304,
+    "publicTestCount": 1,
+    "privateTestCount": 1
+  },
+  {
+    "slug": "1373-b-01-game",
+    "title": "01 Game",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "games"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1444,
+    "publicTestCount": 1,
+    "privateTestCount": 7
+  },
+  {
+    "slug": "1406-a-subset-mex",
+    "title": "Subset Mex",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "greedy",
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1516,
+    "publicTestCount": 1,
+    "privateTestCount": 2
+  },
+  {
+    "slug": "820-a-mister-b-and-book-reading",
+    "title": "Mister B and Book Reading",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1580,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1144-b-parity-alternated-deletions",
+    "title": "Parity Alternated Deletions",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "greedy",
+      "implementation",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1626,
+    "publicTestCount": 3,
+    "privateTestCount": 2
+  },
+  {
+    "slug": "915-a-garden",
+    "title": "Garden",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1724,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "893-a-chess-for-three",
+    "title": "Chess For Three",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1775,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "868-a-bark-to-unlock",
+    "title": "Bark to Unlock",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "brute force",
+      "implementation",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1792,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "215-a-bicycle-chain",
+    "title": "Bicycle Chain",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1875,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "776-a-a-serial-killer",
+    "title": "A Serial Killer",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "brute force",
+      "implementation",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2117,
+    "publicTestCount": 2,
+    "privateTestCount": 10
+  },
+  {
+    "slug": "168-a-wizards-and-demonstration",
+    "title": "Wizards and Demonstration",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2154,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1011-a-stages",
+    "title": "Stages",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "greedy",
+      "implementation",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2293,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1433-c-dominant-piranha",
+    "title": "Dominant Piranha",
+    "difficulty": "UNKNOWN",
+    "rating": 900,
+    "tags": [
+      "constructive algorithms",
+      "greedy"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2727,
+    "publicTestCount": 1,
+    "privateTestCount": 3
+  },
+  {
+    "slug": "1101-a-minimum-integer",
+    "title": "Minimum Integer",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 677,
+    "publicTestCount": 1,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "805-a-fake-np",
+    "title": "Fake NP",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "greedy",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 916,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "379-a-new-year-candles",
+    "title": "New Year Candles",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 994,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "219-a-k-string",
+    "title": "k-String",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1050,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "284-b-cows-and-poker-game",
+    "title": "Cows and Poker Game",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1184,
+    "publicTestCount": 2,
+    "privateTestCount": 24
+  },
+  {
+    "slug": "1059-a-cashier",
+    "title": "Cashier",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1382,
+    "publicTestCount": 3,
+    "privateTestCount": 12
+  },
+  {
+    "slug": "1353-c-board-moves",
+    "title": "Board Moves",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1424,
+    "publicTestCount": 1,
+    "privateTestCount": 5
+  },
+  {
+    "slug": "670-b-game-of-robots",
+    "title": "Game of Robots",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1427,
+    "publicTestCount": 2,
+    "privateTestCount": 20
+  },
+  {
+    "slug": "1155-a-reverse-a-substring",
+    "title": "Reverse a Substring",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation",
+      "sortings",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1778,
+    "publicTestCount": 2,
+    "privateTestCount": 16
+  },
+  {
+    "slug": "779-a-pupils-redistribution",
+    "title": "Pupils Redistribution",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "constructive algorithms",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1841,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "178-a1-educational-game",
+    "title": "Educational Game",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "greedy"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1867,
+    "publicTestCount": 2,
+    "privateTestCount": 6
+  },
+  {
+    "slug": "5-a-chat-server-s-outgoing-traffic",
+    "title": "Chat Server's Outgoing Traffic",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1943,
+    "publicTestCount": 2,
+    "privateTestCount": 16
+  },
+  {
+    "slug": "1203-a-circle-of-students",
+    "title": "Circle of Students",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2010,
+    "publicTestCount": 1,
+    "privateTestCount": 2
+  },
+  {
+    "slug": "385-a-bear-and-raspberry",
+    "title": "Bear and Raspberry",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "brute force",
+      "greedy",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2113,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "604-a-uncowed-forces",
+    "title": "Uncowed Forces",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2210,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1225-b1-tv-subscriptions-easy-version",
+    "title": "TV Subscriptions (Easy Version)",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2409,
+    "publicTestCount": 1,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1054-b-appending-mex",
+    "title": "Appending Mex",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2674,
+    "publicTestCount": 3,
+    "privateTestCount": 17
+  },
+  {
+    "slug": "195-a-let-s-watch-football",
+    "title": "Let's Watch Football",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "binary search",
+      "brute force",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2690,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "143-a-help-vasilisa-the-wise-2",
+    "title": "Help Vasilisa the Wise 2",
+    "difficulty": "UNKNOWN",
+    "rating": 1000,
+    "tags": [
+      "brute force",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2809,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "162-a-pentagonal-numbers",
+    "title": "Pentagonal numbers",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "*special",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 337,
+    "publicTestCount": 2,
+    "privateTestCount": 2
+  },
+  {
+    "slug": "365-a-good-number",
+    "title": "Good Number",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 618,
+    "publicTestCount": 2,
+    "privateTestCount": 16
+  },
+  {
+    "slug": "12-b-correct-solution",
+    "title": "Correct Solution?",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 878,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1366-a-shovels-and-swords",
+    "title": "Shovels and Swords",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "binary search",
+      "greedy",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 977,
+    "publicTestCount": 1,
+    "privateTestCount": 7
+  },
+  {
+    "slug": "120-c-winnie-the-pooh-and-honey",
+    "title": "Winnie-the-Pooh and honey",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1082,
+    "publicTestCount": 1,
+    "privateTestCount": 19
+  },
+  {
+    "slug": "633-a-ebony-and-ivory",
+    "title": "Ebony and Ivory",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "math",
+      "number theory"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1121,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "253-a-boys-and-girls",
+    "title": "Boys and Girls",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "greedy"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1170,
+    "publicTestCount": 2,
+    "privateTestCount": 21
+  },
+  {
+    "slug": "433-a-kitahara-haruki-s-gift",
+    "title": "Kitahara Haruki's Gift",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1177,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "90-b-african-crossword",
+    "title": "African Crossword",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1307,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "618-b-guess-the-permutation",
+    "title": "Guess the Permutation",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "constructive algorithms"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1311,
+    "publicTestCount": 2,
+    "privateTestCount": 5
+  },
+  {
+    "slug": "609-b-the-best-gift",
+    "title": "The Best Gift",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "constructive algorithms",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1385,
+    "publicTestCount": 2,
+    "privateTestCount": 8
+  },
+  {
+    "slug": "300-a-array",
+    "title": "Array",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "constructive algorithms",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1390,
+    "publicTestCount": 2,
+    "privateTestCount": 18
+  },
+  {
+    "slug": "478-a-initial-bet",
+    "title": "Initial Bet",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1426,
+    "publicTestCount": 2,
+    "privateTestCount": 17
+  },
+  {
+    "slug": "136-b-ternary-logic",
+    "title": "Ternary Logic",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1578,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "985-a-chess-placing",
+    "title": "Chess Placing",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1614,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1165-a-remainder",
+    "title": "Remainder",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1644,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "602-a-two-bases",
+    "title": "Two Bases",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1674,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "259-b-little-elephant-and-magic-square",
+    "title": "Little Elephant and Magic Square",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1697,
+    "publicTestCount": 2,
+    "privateTestCount": 22
+  },
+  {
+    "slug": "938-b-run-for-your-prize",
+    "title": "Run For Your Prize",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "greedy"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1722,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "902-a-visiting-a-friend",
+    "title": "Visiting a Friend",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "greedy",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1753,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1227-a-math-problem",
+    "title": "Math Problem",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1767,
+    "publicTestCount": 1,
+    "privateTestCount": 4
+  },
+  {
+    "slug": "110-b-lucky-string",
+    "title": "Lucky String",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "constructive algorithms",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1771,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "754-b-ilya-and-tic-tac-toe-game",
+    "title": "Ilya and tic-tac-toe game",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1900,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "789-a-anastasia-and-pebbles",
+    "title": "Anastasia and pebbles",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1994,
+    "publicTestCount": 2,
+    "privateTestCount": 7
+  },
+  {
+    "slug": "519-b-a-and-b-and-compilation-errors",
+    "title": "A and B and Compilation Errors",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "data structures",
+      "implementation",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2179,
+    "publicTestCount": 2,
+    "privateTestCount": 9
+  },
+  {
+    "slug": "1121-a-technogoblet-of-fire",
+    "title": "Technogoblet of Fire",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "implementation",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2531,
+    "publicTestCount": 2,
+    "privateTestCount": 10
+  },
+  {
+    "slug": "690-a1-collective-mindsets-easy",
+    "title": "Collective Mindsets (easy)",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2555,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1421-b-putting-bricks-in-the-wall",
+    "title": "Putting Bricks in the Wall",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "constructive algorithms",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2662,
+    "publicTestCount": 1,
+    "privateTestCount": 6
+  },
+  {
+    "slug": "166-a-rank-list",
+    "title": "Rank List",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "binary search",
+      "implementation",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2681,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1481-b-new-colony",
+    "title": "New Colony",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "brute force",
+      "greedy",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2754,
+    "publicTestCount": 1,
+    "privateTestCount": 14
+  },
+  {
+    "slug": "1547-c-pair-programming",
+    "title": "Pair Programming",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "greedy",
+      "two pointers"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2824,
+    "publicTestCount": 1,
+    "privateTestCount": 1
+  },
+  {
+    "slug": "1523-b-lord-of-the-values",
+    "title": "Lord of the Values",
+    "difficulty": "UNKNOWN",
+    "rating": 1100,
+    "tags": [
+      "constructive algorithms"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 3582,
+    "publicTestCount": 1,
+    "privateTestCount": 1
+  },
+  {
+    "slug": "1076-b-divisor-subtraction",
+    "title": "Divisor Subtraction",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "implementation",
+      "math",
+      "number theory"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 658,
+    "publicTestCount": 2,
+    "privateTestCount": 8
+  },
+  {
+    "slug": "239-a-two-bags-of-potatoes",
+    "title": "Two Bags of Potatoes",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "greedy",
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 886,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "787-a-the-monster",
+    "title": "The Monster",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "brute force",
+      "math",
+      "number theory"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1051,
+    "publicTestCount": 2,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "489-b-bersu-ball",
+    "title": "BerSU Ball",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "dfs and similar",
+      "dp",
+      "graph matchings",
+      "greedy",
+      "sortings",
+      "two pointers"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1157,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "940-a-points-on-the-line",
+    "title": "Points on the line",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "brute force",
+      "greedy",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1464,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1140-b-good-string",
+    "title": "Good String",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "implementation",
+      "strings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1889,
+    "publicTestCount": 1,
+    "privateTestCount": 4
+  },
+  {
+    "slug": "1097-b-petr-and-a-combination-lock",
+    "title": "Petr and a Combination Lock",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "bitmasks",
+      "brute force",
+      "dp"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1896,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "177-d1-encrypting-messages",
+    "title": "Encrypting Messages",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "brute force"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 1962,
+    "publicTestCount": 2,
+    "privateTestCount": 3
+  },
+  {
+    "slug": "990-b-micro-world",
+    "title": "Micro-World",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "greedy",
+      "sortings"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2087,
+    "publicTestCount": 3,
+    "privateTestCount": 15
+  },
+  {
+    "slug": "1000-a-codehorses-t-shirts",
+    "title": "Codehorses T-shirts",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "greedy",
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2100,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "740-b-alyona-and-flowers",
+    "title": "Alyona and flowers",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "constructive algorithms"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2457,
+    "publicTestCount": 3,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "1305-b-kuroni-and-simple-strings",
+    "title": "Kuroni and Simple Strings",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "constructive algorithms",
+      "greedy",
+      "strings",
+      "two pointers"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 2901,
+    "publicTestCount": 3,
+    "privateTestCount": 2
+  },
+  {
+    "slug": "1334-a-level-statistics",
+    "title": "Level Statistics",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "implementation",
+      "math"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 3071,
+    "publicTestCount": 1,
+    "privateTestCount": 25
+  },
+  {
+    "slug": "658-b-bear-and-displayed-friends",
+    "title": "Bear and Displayed Friends",
+    "difficulty": "UNKNOWN",
+    "rating": 1200,
+    "tags": [
+      "implementation"
+    ],
+    "ioStyle": "STDIN_STDOUT",
+    "descriptionChars": 3105,
+    "publicTestCount": 2,
+    "privateTestCount": 3
+  }
+]

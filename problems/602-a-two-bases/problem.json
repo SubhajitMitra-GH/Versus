@@ -1,0 +1,23 @@
+{
+  "slug": "602-a-two-bases",
+  "title": "Two Bases",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1674,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "602_A. Two Bases",
+    "url": "https://codeforces.com/problemset/problem/602/A"
+  }
+}

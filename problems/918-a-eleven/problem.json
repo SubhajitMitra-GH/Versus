@@ -1,0 +1,23 @@
+{
+  "slug": "918-a-eleven",
+  "title": "Eleven",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 951,
+  "publicTestCount": 2,
+  "privateTestCount": 16,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "918_A. Eleven",
+    "url": "https://codeforces.com/problemset/problem/918/A"
+  }
+}

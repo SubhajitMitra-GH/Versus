@@ -1,0 +1,22 @@
+{
+  "slug": "670-b-game-of-robots",
+  "title": "Game of Robots",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1427,
+  "publicTestCount": 2,
+  "privateTestCount": 20,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "670_B. Game of Robots",
+    "url": "https://codeforces.com/problemset/problem/670/B"
+  }
+}

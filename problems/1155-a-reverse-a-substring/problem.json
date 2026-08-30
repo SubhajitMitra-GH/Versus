@@ -1,0 +1,24 @@
+{
+  "slug": "1155-a-reverse-a-substring",
+  "title": "Reverse a Substring",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation",
+    "sortings",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1778,
+  "publicTestCount": 2,
+  "privateTestCount": 16,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1155_A. Reverse a Substring",
+    "url": "https://codeforces.com/problemset/problem/1155/A"
+  }
+}

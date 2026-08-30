@@ -1,0 +1,23 @@
+{
+  "slug": "219-a-k-string",
+  "title": "k-String",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1050,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "219_A. k-String",
+    "url": "https://codeforces.com/problemset/problem/219/A"
+  }
+}

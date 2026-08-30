@@ -1,0 +1,23 @@
+{
+  "slug": "1121-a-technogoblet-of-fire",
+  "title": "Technogoblet of Fire",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2531,
+  "publicTestCount": 2,
+  "privateTestCount": 10,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1121_A. Technogoblet of Fire",
+    "url": "https://codeforces.com/problemset/problem/1121/A"
+  }
+}

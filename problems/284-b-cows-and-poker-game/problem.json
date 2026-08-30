@@ -1,0 +1,23 @@
+{
+  "slug": "284-b-cows-and-poker-game",
+  "title": "Cows and Poker Game",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1184,
+  "publicTestCount": 2,
+  "privateTestCount": 24,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "284_B. Cows and Poker Game",
+    "url": "https://codeforces.com/problemset/problem/284/B"
+  }
+}

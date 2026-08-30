@@ -1,0 +1,23 @@
+{
+  "slug": "136-b-ternary-logic",
+  "title": "Ternary Logic",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1578,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "136_B. Ternary Logic",
+    "url": "https://codeforces.com/problemset/problem/136/B"
+  }
+}

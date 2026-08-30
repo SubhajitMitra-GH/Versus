@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: judge-service
+  datasource:
+    # Port 5433, not the usual 5432 — another project on this machine already holds 5432.
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/versus}
+    username: ${DB_USER:versus}
+    password: ${DB_PASSWORD:versus}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:8081}
+
+versus:
+  judge0:
+    # Judge0 cannot run on macOS (needs cgroup v1); this points at the EC2 box.
+    url: ${JUDGE0_URL:http://16.171.175.7:2358}
+  problems:
+    # Where the problem folders live. Loaded into Postgres on startup.
+    directory: ${PROBLEMS_DIR:../problems}
+    load-on-startup: ${LOAD_PROBLEMS:true}
+  judging:
+    # With the wrapper a test costs ~20ms rather than a ~370ms sandbox, so the old
+    # latency budget no longer binds and we can run every test we imported. Falls back
+    # to being a real constraint for languages without a wrapper yet.
+    max-private-tests: ${MAX_PRIVATE_TESTS:25}
+    # Stop as soon as one test fails. A wrong answer usually fails early, so this is
+    # what makes a rejection feel instant.
+    stop-on-first-failure: true
+    # Run all tests inside ONE Judge0 sandbox instead of one sandbox per test. Judge0
+    # charges a full sandbox build (and a full compile) per submission, which dominates
+    # everything else. Only Python has a wrapper so far; other languages silently fall
+    # back to one-submission-per-test. Set false to compare the two.
+    use-wrapper: ${USE_WRAPPER:true}
+
+logging:
+  level:
+    com.versus: INFO

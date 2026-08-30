@@ -1,0 +1,24 @@
+{
+  "slug": "1144-b-parity-alternated-deletions",
+  "title": "Parity Alternated Deletions",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "greedy",
+    "implementation",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1626,
+  "publicTestCount": 3,
+  "privateTestCount": 2,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1144_B. Parity Alternated Deletions",
+    "url": "https://codeforces.com/problemset/problem/1144/B"
+  }
+}

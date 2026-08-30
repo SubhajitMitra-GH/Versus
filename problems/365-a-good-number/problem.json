@@ -1,0 +1,22 @@
+{
+  "slug": "365-a-good-number",
+  "title": "Good Number",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 618,
+  "publicTestCount": 2,
+  "privateTestCount": 16,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "365_A. Good Number",
+    "url": "https://codeforces.com/problemset/problem/365/A"
+  }
+}

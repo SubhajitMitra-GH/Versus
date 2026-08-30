@@ -1,0 +1,160 @@
+// Versus test wrapper. Generated per submission; never written by a player.
+//
+// Judge0 compiles the source and builds a fresh sandbox for every submission, so sending
+// one submission per test case recompiles the identical program N times. Measured on our
+// server that is ~1.4s per test for Java, against ~25ms of actual execution.
+//
+// This wrapper is what Judge0 compiles. Inside it we compile the player's program ONCE
+// with javac, then run it once per input as a subprocess. One sandbox, one compile.
+//
+// Subprocess rather than reflection deliberately: a fresh JVM per test means static state
+// cannot leak between tests, System.exit() in the player's code cannot kill this harness,
+// and an infinite loop can actually be killed (Java has no safe way to stop a thread).
+// The cost is ~150ms of JVM startup per test, which is still an order of magnitude better
+// than a full sandbox and compile.
+//
+// SECURITY: nothing about the expected answers is here — not the answers, not a hash of
+// them. The player's code runs in this same sandbox and can read this file. Correctness
+// is decided on the server.
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+public class Main {
+
+    static final String PLAYER_SOURCE_B64 = "__PLAYER_SOURCE__";
+    static final String[] INPUTS_B64 = __INPUTS__;
+    static final double TIME_LIMIT_SECONDS = __TIME_LIMIT__;
+
+    static final int MAX_OUTPUT_BYTES = 200_000;
+    static final String RESULT_MARKER = "__VERSUS_RESULT__";
+
+    public static void main(String[] args) throws Exception {
+        List<String> results = new ArrayList<>();
+
+        Files.createDirectories(Path.of("psrc"));
+        Files.createDirectories(Path.of("pcls"));
+        Files.write(Path.of("psrc/Main.java"), Base64.getDecoder().decode(PLAYER_SOURCE_B64));
+
+        // The one compile. Everything after this is just starting an already-built program.
+        Process compiler = new ProcessBuilder("javac", "-d", "pcls", "psrc/Main.java")
+                .redirectErrorStream(true).start();
+        byte[] compilerOutput = readAll(compiler.getInputStream(), MAX_OUTPUT_BYTES);
+        if (!compiler.waitFor(60, TimeUnit.SECONDS) || compiler.exitValue() != 0) {
+            results.add(entry("COMPILE_ERROR", 0, null, compilerOutput, null));
+            report(results);
+            return;
+        }
+
+        for (String encodedInput : INPUTS_B64) {
+            byte[] stdin = Base64.getDecoder().decode(encodedInput);
+            long started = System.nanoTime();
+
+            Process program = new ProcessBuilder("java", "-XX:TieredStopAtLevel=1", "-cp", "pcls", "Main").start();
+
+            // Both streams must be drained while the program runs. A pipe holds ~64KB, so
+            // reading only after waitFor() deadlocks any program that prints more than that.
+            StreamReader stdout = StreamReader.start(program.getInputStream());
+            StreamReader stderr = StreamReader.start(program.getErrorStream());
+            try (OutputStream in = program.getOutputStream()) {
+                in.write(stdin);
+            } catch (Exception ignored) {
+                // Program exited without reading its input. Legal, and its own business.
+            }
+
+            boolean finished = program.waitFor(
+                    (long) (TIME_LIMIT_SECONDS * 1000), TimeUnit.MILLISECONDS);
+            int elapsedMs = (int) ((System.nanoTime() - started) / 1_000_000);
+
+            if (!finished) {
+                program.destroyForcibly();
+                results.add(entry("TIMEOUT", elapsedMs, null, null, null));
+                break;
+            }
+            stdout.join();
+            stderr.join();
+
+            if (program.exitValue() != 0) {
+                results.add(entry("ERROR", elapsedMs, null, stderr.bytes(), program.exitValue()));
+                break;
+            }
+            results.add(entry("OK", elapsedMs, stdout.bytes(), null, null));
+        }
+        report(results);
+    }
+
+    /** Hand-rolled JSON — the sandbox has no libraries, and every payload is base64 anyway. */
+    static String entry(String status, int ms, byte[] stdout, byte[] stderr, Integer exit) {
+        StringBuilder json = new StringBuilder("{\"status\":\"").append(status)
+                .append("\",\"ms\":").append(ms);
+        if (stdout != null) {
+            json.append(",\"stdout\":\"").append(Base64.getEncoder().encodeToString(stdout)).append('"');
+        }
+        if (stderr != null) {
+            json.append(",\"stderr\":\"").append(Base64.getEncoder().encodeToString(stderr)).append('"');
+        }
+        if (exit != null) {
+            json.append(",\"exit\":").append(exit);
+        }
+        return json.append('}').toString();
+    }
+
+    static void report(List<String> results) {
+        System.out.println();
+        System.out.println(RESULT_MARKER);
+        System.out.println("[" + String.join(",", results) + "]");
+    }
+
+    static byte[] readAll(InputStream stream, int cap) throws Exception {
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        byte[] chunk = new byte[8192];
+        int read;
+        while ((read = stream.read(chunk)) != -1 && buffer.size() < cap) {
+            buffer.write(chunk, 0, read);
+        }
+        return buffer.toByteArray();
+    }
+
+    /** Drains one stream on its own thread so the child never blocks on a full pipe. */
+    static final class StreamReader extends Thread {
+        private final InputStream stream;
+        private final ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+
+        private StreamReader(InputStream stream) {
+            this.stream = stream;
+            setDaemon(true);
+        }
+
+        static StreamReader start(InputStream stream) {
+            StreamReader reader = new StreamReader(stream);
+            reader.start();
+            return reader;
+        }
+
+        @Override
+        public void run() {
+            try {
+                byte[] chunk = new byte[8192];
+                int read;
+                while ((read = stream.read(chunk)) != -1) {
+                    if (buffer.size() < MAX_OUTPUT_BYTES) {
+                        buffer.write(chunk, 0, read);
+                    }
+                }
+            } catch (Exception ignored) {
+                // Stream dies with the process; whatever we captured is what we report.
+            }
+        }
+
+        byte[] bytes() {
+            return buffer.toByteArray();
+        }
+    }
+}

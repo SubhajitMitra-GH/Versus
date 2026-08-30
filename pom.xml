@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.versus</groupId>
+    <artifactId>versus</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>Versus</name>
+    <description>1v1 competitive coding duel platform</description>
+
+    <modules>
+        <module>versus-auth</module>
+        <module>judge0-client</module>
+        <module>judge-service</module>
+        <module>user-service</module>
+        <module>duel-service</module>
+        <module>gateway</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring.boot.version>3.3.4</spring.boot.version>
+        <!-- Spring reads @RequestParam / @PathVariable names from the bytecode. Without
+             this flag javac discards parameter names and every such binding fails at
+             runtime. spring-boot-starter-parent sets it; our own parent must too. -->
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+    </properties>
+</project>

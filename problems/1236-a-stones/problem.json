@@ -1,0 +1,24 @@
+{
+  "slug": "1236-a-stones",
+  "title": "Stones",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force",
+    "greedy",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1920,
+  "publicTestCount": 1,
+  "privateTestCount": 7,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1236_A. Stones",
+    "url": "https://codeforces.com/problemset/problem/1236/A"
+  }
+}

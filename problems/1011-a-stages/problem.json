@@ -1,0 +1,24 @@
+{
+  "slug": "1011-a-stages",
+  "title": "Stages",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "greedy",
+    "implementation",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2293,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1011_A. Stages",
+    "url": "https://codeforces.com/problemset/problem/1011/A"
+  }
+}

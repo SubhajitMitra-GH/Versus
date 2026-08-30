@@ -1,0 +1,22 @@
+{
+  "slug": "1382-a-common-subsequence",
+  "title": "Common Subsequence",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2011,
+  "publicTestCount": 1,
+  "privateTestCount": 7,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1382_A. Common Subsequence",
+    "url": "https://codeforces.com/problemset/problem/1382/A"
+  }
+}

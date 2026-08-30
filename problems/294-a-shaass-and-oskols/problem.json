@@ -1,0 +1,23 @@
+{
+  "slug": "294-a-shaass-and-oskols",
+  "title": "Shaass and Oskols",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1587,
+  "publicTestCount": 2,
+  "privateTestCount": 10,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "294_A. Shaass and Oskols",
+    "url": "https://codeforces.com/problemset/problem/294/A"
+  }
+}

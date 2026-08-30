@@ -1,0 +1,23 @@
+{
+  "slug": "609-b-the-best-gift",
+  "title": "The Best Gift",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "constructive algorithms",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1385,
+  "publicTestCount": 2,
+  "privateTestCount": 8,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "609_B. The Best Gift",
+    "url": "https://codeforces.com/problemset/problem/609/B"
+  }
+}

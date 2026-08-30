@@ -1,0 +1,24 @@
+{
+  "slug": "854-a-fraction",
+  "title": "Fraction",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force",
+    "constructive algorithms",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 500000,
+  "descriptionChars": 1315,
+  "publicTestCount": 3,
+  "privateTestCount": 23,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "854_A. Fraction",
+    "url": "https://codeforces.com/problemset/problem/854/A"
+  }
+}

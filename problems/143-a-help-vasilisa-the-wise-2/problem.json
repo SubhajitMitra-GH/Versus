@@ -1,0 +1,23 @@
+{
+  "slug": "143-a-help-vasilisa-the-wise-2",
+  "title": "Help Vasilisa the Wise 2",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "brute force",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2809,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "143_A. Help Vasilisa the Wise 2",
+    "url": "https://codeforces.com/problemset/problem/143/A"
+  }
+}

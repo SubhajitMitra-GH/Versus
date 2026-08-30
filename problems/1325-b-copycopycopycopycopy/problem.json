@@ -1,0 +1,23 @@
+{
+  "slug": "1325-b-copycopycopycopycopy",
+  "title": "CopyCopyCopyCopyCopy",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "greedy",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1297,
+  "publicTestCount": 1,
+  "privateTestCount": 8,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1325_B. CopyCopyCopyCopyCopy",
+    "url": "https://codeforces.com/problemset/problem/1325/B"
+  }
+}

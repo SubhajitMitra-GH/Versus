@@ -1,0 +1,23 @@
+{
+  "slug": "1165-a-remainder",
+  "title": "Remainder",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1644,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1165_A. Remainder",
+    "url": "https://codeforces.com/problemset/problem/1165/A"
+  }
+}

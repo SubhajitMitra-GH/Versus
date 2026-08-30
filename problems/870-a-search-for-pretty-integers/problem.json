@@ -1,0 +1,23 @@
+{
+  "slug": "870-a-search-for-pretty-integers",
+  "title": "Search for Pretty Integers",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1111,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "870_A. Search for Pretty Integers",
+    "url": "https://codeforces.com/problemset/problem/870/A"
+  }
+}

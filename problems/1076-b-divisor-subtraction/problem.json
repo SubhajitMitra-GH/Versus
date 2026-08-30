@@ -1,0 +1,24 @@
+{
+  "slug": "1076-b-divisor-subtraction",
+  "title": "Divisor Subtraction",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "implementation",
+    "math",
+    "number theory"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 658,
+  "publicTestCount": 2,
+  "privateTestCount": 8,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1076_B. Divisor Subtraction",
+    "url": "https://codeforces.com/problemset/problem/1076/B"
+  }
+}

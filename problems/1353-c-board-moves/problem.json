@@ -1,0 +1,22 @@
+{
+  "slug": "1353-c-board-moves",
+  "title": "Board Moves",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1424,
+  "publicTestCount": 1,
+  "privateTestCount": 5,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1353_C. Board Moves",
+    "url": "https://codeforces.com/problemset/problem/1353/C"
+  }
+}

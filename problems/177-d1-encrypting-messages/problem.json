@@ -1,0 +1,22 @@
+{
+  "slug": "177-d1-encrypting-messages",
+  "title": "Encrypting Messages",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "brute force"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1962,
+  "publicTestCount": 2,
+  "privateTestCount": 3,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "177_D1. Encrypting Messages",
+    "url": "https://codeforces.com/problemset/problem/177/D1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "215-a-bicycle-chain",
+  "title": "Bicycle Chain",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1875,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "215_A. Bicycle Chain",
+    "url": "https://codeforces.com/problemset/problem/215/A"
+  }
+}

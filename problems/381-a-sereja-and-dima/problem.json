@@ -1,0 +1,24 @@
+{
+  "slug": "381-a-sereja-and-dima",
+  "title": "Sereja and Dima",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "greedy",
+    "implementation",
+    "two pointers"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1401,
+  "publicTestCount": 2,
+  "privateTestCount": 10,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "381_A. Sereja and Dima",
+    "url": "https://codeforces.com/problemset/problem/381/A"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "1373-b-01-game",
+  "title": "01 Game",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "games"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1444,
+  "publicTestCount": 1,
+  "privateTestCount": 7,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1373_B. 01 Game",
+    "url": "https://codeforces.com/problemset/problem/1373/B"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "673-a-bear-and-game",
+  "title": "Bear and Game",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1158,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "673_A. Bear and Game",
+    "url": "https://codeforces.com/problemset/problem/673/A"
+  }
+}

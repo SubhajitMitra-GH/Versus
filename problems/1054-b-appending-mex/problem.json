@@ -1,0 +1,22 @@
+{
+  "slug": "1054-b-appending-mex",
+  "title": "Appending Mex",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2674,
+  "publicTestCount": 3,
+  "privateTestCount": 17,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1054_B. Appending Mex",
+    "url": "https://codeforces.com/problemset/problem/1054/B"
+  }
+}

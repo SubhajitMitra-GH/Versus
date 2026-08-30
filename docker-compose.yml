@@ -1,0 +1,28 @@
+# Local development dependencies. Judge0 is NOT here — it needs cgroup v1 and cannot
+# run on macOS; it lives on EC2 (see judge0/SERVER.md).
+services:
+  postgres:
+    image: postgres:16.2
+    container_name: versus-postgres
+    environment:
+      POSTGRES_DB: versus
+      POSTGRES_USER: versus
+      POSTGRES_PASSWORD: versus
+    ports:
+      - "5433:5432"
+    volumes:
+      - versus-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U versus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.2.4
+    container_name: versus-redis
+    ports:
+      - "6380:6379"
+
+volumes:
+  versus-pgdata:

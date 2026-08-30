@@ -1,0 +1,22 @@
+{
+  "slug": "740-b-alyona-and-flowers",
+  "title": "Alyona and flowers",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "constructive algorithms"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2457,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "740_B. Alyona and flowers",
+    "url": "https://codeforces.com/problemset/problem/740/B"
+  }
+}

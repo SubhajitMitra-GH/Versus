@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versus — 1v1 Coding Duel</title>
+<style>
+  :root {
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3; --dim:#8b949e;
+    --accent:#58a6ff; --good:#3fb950; --bad:#f85149; --warn:#d29922;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); height:100vh; display:flex;
+         flex-direction:column; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:10px 16px;
+           border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+  h1 { font-size:16px; margin:0; letter-spacing:.5px; }
+  h1 span { color:var(--accent); }
+  input,select,button,textarea { font-family:inherit; font-size:13px; }
+  input,select { background:var(--bg); color:var(--text); border:1px solid var(--line);
+                 border-radius:6px; padding:6px 10px; }
+  button { background:var(--accent); color:#0d1117; border:0; border-radius:6px;
+           padding:7px 14px; font-weight:600; cursor:pointer; }
+  button:disabled { background:var(--line); color:var(--dim); cursor:not-allowed; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  #status { margin-left:auto; color:var(--dim); font-size:13px; }
+
+  main { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:1px;
+         background:var(--line); overflow:hidden; }
+  section { background:var(--bg); overflow:auto; padding:16px; }
+  @media (max-width:820px){ main{ grid-template-columns:1fr; } }
+
+  #statement { white-space:pre-wrap; font-size:13px; line-height:1.65; }
+  #ptitle { font-size:18px; margin:0 0 4px; }
+  #pmeta { color:var(--dim); font-size:12px; margin-bottom:14px; }
+  .example { background:var(--panel); border:1px solid var(--line); border-radius:6px;
+             padding:10px; margin:8px 0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+             font-size:12px; white-space:pre-wrap; }
+  .example b { color:var(--dim); font-weight:600; display:block; margin-bottom:2px; }
+
+  #editor { width:100%; height:calc(100% - 150px); min-height:260px; background:var(--panel);
+            color:var(--text); border:1px solid var(--line); border-radius:6px; padding:12px;
+            font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;
+            resize:none; line-height:1.5; }
+  .row { display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+
+  #feed { margin-top:12px; max-height:130px; overflow:auto; font-size:12.5px;
+          font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .line { padding:3px 0; border-bottom:1px solid var(--panel); }
+  .me   { color:var(--accent); }
+  .them { color:var(--warn); }
+  .ok   { color:var(--good); }
+  .no   { color:var(--bad); }
+
+  #overlay { position:fixed; inset:0; background:rgba(13,17,23,.93); display:none;
+             align-items:center; justify-content:center; flex-direction:column; gap:12px;
+             text-align:center; padding:24px; }
+  #overlay.show { display:flex; }
+  #verdictBig { font-size:40px; font-weight:700; letter-spacing:1px; }
+  #verdictSub { color:var(--dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>VER<span>SUS</span></h1>
+  <input id="name" placeholder="username" size="11">
+  <input id="pass" placeholder="password" size="11" type="password">
+  <button id="signin" class="ghost">Sign in</button>
+  <button id="register" class="ghost">Register</button>
+  <button id="find">Find opponent</button>
+  <select id="lang">
+    <option value="PYTHON">Python</option>
+    <option value="JAVA">Java</option>
+    <option value="CPP">C++</option>
+  </select>
+  <span id="me"></span>
+  <span id="status">not connected</span>
+</header>
+
+<main>
+  <section>
+    <h2 id="ptitle">No duel yet</h2>
+    <div id="pmeta"></div>
+    <div id="statement">Register or sign in, then hit <b>Find opponent</b>.
+Open this page in a second tab with a different account to duel yourself.
+
+Signed-in duels change your rating. Without an account you play as an unrated guest.</div>
+    <div id="examples"></div>
+    <div style="margin-top:24px;padding-top:12px;border-top:1px solid var(--line);
+                color:var(--dim);font-size:11.5px">
+      Problems from the
+      <a href="https://huggingface.co/datasets/deepmind/code_contests"
+         style="color:var(--dim)">CodeContests</a> dataset by Google DeepMind, sourced from
+      Codeforces, used under
+      <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--dim)">CC BY 4.0</a>.
+    </div>
+  </section>
+
+  <section>
+    <div class="row">
+      <button id="submit" disabled>Submit</button>
+      <span id="opp" style="color:var(--dim)"></span>
+    </div>
+    <textarea id="editor" spellcheck="false" placeholder="# your solution
+# read from standard input, print the answer"></textarea>
+    <div id="feed"></div>
+  </section>
+</main>
+
+<div id="overlay">
+  <div id="verdictBig"></div>
+  <div id="verdictSub"></div>
+  <div id="ratingNote" style="color:var(--dim);font-size:13px"></div>
+  <button class="ghost" onclick="location.reload()">Play again</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let ws = null, duelId = null;
+
+// Kept in localStorage so a refresh mid-session does not sign you out. It is a
+// bearer token: anything holding it is you, which is exactly why it expires in 24h.
+let token = localStorage.getItem('versus.token');
+
+async function api(path, body, auth) {
+  const res = await fetch(path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'Content-Type':'application/json',
+               ...(auth && token ? { Authorization:'Bearer ' + token } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  return { ok: res.ok, data: await res.json().catch(() => ({})) };
+}
+
+async function refreshMe() {
+  if (!token) { $('me').textContent = 'playing as guest'; return; }
+  const { ok, data } = await api('/api/users/me', null, true);
+  if (!ok) { token = null; localStorage.removeItem('versus.token'); $('me').textContent = ''; return; }
+  $('me').textContent = `${data.username} · ${data.rating} · ${data.duelsWon}/${data.duelsPlayed} won`;
+}
+
+async function auth(path) {
+  const username = $('name').value.trim(), password = $('pass').value;
+  if (!username || !password) { log('enter a username and password', 'no'); return; }
+  const { ok, data } = await api(path, { username, password });
+  if (!ok) { log(data.error || 'sign in failed', 'no'); return; }
+  token = data.token;
+  localStorage.setItem('versus.token', token);
+  log('signed in as ' + data.username, 'ok');
+  refreshMe();
+}
+
+$('signin').onclick   = () => auth('/api/auth/login');
+$('register').onclick = () => auth('/api/auth/register');
+refreshMe();
+
+const setStatus = t => $('status').textContent = t;
+
+function log(text, cls) {
+  const div = document.createElement('div');
+  div.className = 'line ' + (cls || '');
+  div.textContent = new Date().toLocaleTimeString() + '  ' + text;
+  $('feed').prepend(div);
+}
+
+$('find').onclick = () => {
+  const name = $('name').value.trim();
+  if (!token && !name) { $('name').focus(); return; }
+  if (ws) ws.close();
+
+  // A signed-in player connects with their token; anyone else joins as an unrated guest.
+  const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
+  const query = token ? 'token=' + encodeURIComponent(token)
+                      : 'player=' + encodeURIComponent(name);
+  ws = new WebSocket(`${scheme}://${location.host}/ws/duel?${query}`);
+
+  ws.onopen    = () => setStatus('connected');
+  ws.onclose   = () => { setStatus('disconnected'); $('submit').disabled = true; };
+  ws.onerror   = () => setStatus('connection error');
+  ws.onmessage = e => handle(JSON.parse(e.data));
+};
+
+$('submit').onclick = () => {
+  const code = $('editor').value;
+  if (!code.trim() || !ws) return;
+  ws.send(JSON.stringify({ type:'SUBMIT', language:$('lang').value, sourceCode:code }));
+  $('submit').disabled = true;
+};
+
+function handle(m) {
+  switch (m.type) {
+    case 'CONNECTED':
+      setStatus(`connected as ${m.player}${m.rated ? '' : ' (guest — unrated)'}`);
+      ws.send(JSON.stringify({ type:'JOIN' }));
+      break;
+
+    case 'QUEUED':
+      setStatus('waiting for an opponent…');
+      log('queued — open another tab with a different name', 'me');
+      break;
+
+    case 'MATCH_FOUND': {
+      duelId = m.duelId;
+      setStatus(`duel #${m.duelId} vs ${m.opponent}`);
+      $('opp').textContent = `vs ${m.opponent}`;
+      $('ptitle').textContent = m.problem.title;
+      $('pmeta').textContent =
+        `rating ${m.problem.rating} · ${m.problem.timeLimitSeconds}s · ` +
+        `${m.problem.memoryLimitKb/1000}MB · ${(m.problem.tags||[]).join(', ')}`;
+      $('statement').textContent = m.problem.description;
+      $('examples').innerHTML = (m.examples||[]).map((t,i) =>
+        `<div class="example"><b>Example ${i+1} — input</b>${esc(t.input)}` +
+        `<b style="margin-top:8px">expected output</b>${esc(t.expectedOutput)}</div>`).join('');
+      $('submit').disabled = false;
+      log(`matched with ${m.opponent}`, 'me');
+      break;
+    }
+
+    case 'JUDGING':
+      log('judging your submission…', 'me');
+      break;
+
+    case 'RESULT': {
+      const good = m.verdict === 'ACCEPTED';
+      log(`YOU: ${m.verdict} — ${m.testsPassed}/${m.testsTotal} tests (${m.judgedInMs}ms)`,
+          good ? 'ok' : 'no');
+      if (m.failureMessage) log('   ' + m.failureMessage.split('\n')[0], 'no');
+      if (!good) $('submit').disabled = false;   // wrong answer: let them try again
+      break;
+    }
+
+    case 'OPPONENT_PROGRESS':
+      log(`OPPONENT: ${m.verdict} — ${m.testsPassed}/${m.testsTotal} tests`, 'them');
+      break;
+
+    case 'MATCH_OVER':
+      $('submit').disabled = true;
+      $('overlay').classList.add('show');
+      $('verdictBig').textContent = m.won ? 'YOU WIN' : 'YOU LOSE';
+      $('verdictBig').style.color = m.won ? 'var(--good)' : 'var(--bad)';
+      $('verdictSub').textContent =
+        (m.reason === 'FORFEIT' ? 'opponent left the duel' : `${m.winner} solved it first`) +
+        ` · ${(m.durationMs/1000).toFixed(1)}s`;
+      // Ratings are applied asynchronously after the result is pushed, so give it a beat.
+      setTimeout(refreshMe, 1500);
+      break;
+
+    case 'ERROR':
+      log('error: ' + m.message, 'no');
+      $('submit').disabled = false;
+      break;
+  }
+}
+
+const esc = s => (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "slug": "268-a-games",
+  "title": "Games",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2005,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "268_A. Games",
+    "url": "https://codeforces.com/problemset/problem/268/A"
+  }
+}

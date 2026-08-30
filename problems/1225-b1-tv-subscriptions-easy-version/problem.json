@@ -1,0 +1,22 @@
+{
+  "slug": "1225-b1-tv-subscriptions-easy-version",
+  "title": "TV Subscriptions (Easy Version)",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2409,
+  "publicTestCount": 1,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1225_B1. TV Subscriptions (Easy Version)",
+    "url": "https://codeforces.com/problemset/problem/1225/B1"
+  }
+}

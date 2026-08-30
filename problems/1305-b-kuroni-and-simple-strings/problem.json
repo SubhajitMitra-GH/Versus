@@ -1,0 +1,25 @@
+{
+  "slug": "1305-b-kuroni-and-simple-strings",
+  "title": "Kuroni and Simple Strings",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "constructive algorithms",
+    "greedy",
+    "strings",
+    "two pointers"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2901,
+  "publicTestCount": 3,
+  "privateTestCount": 2,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1305_B. Kuroni and Simple Strings",
+    "url": "https://codeforces.com/problemset/problem/1305/B"
+  }
+}

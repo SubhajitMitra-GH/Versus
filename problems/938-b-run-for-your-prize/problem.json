@@ -1,0 +1,23 @@
+{
+  "slug": "938-b-run-for-your-prize",
+  "title": "Run For Your Prize",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "greedy"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1722,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "938_B. Run For Your Prize",
+    "url": "https://codeforces.com/problemset/problem/938/B"
+  }
+}

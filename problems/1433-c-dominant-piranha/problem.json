@@ -1,0 +1,23 @@
+{
+  "slug": "1433-c-dominant-piranha",
+  "title": "Dominant Piranha",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "constructive algorithms",
+    "greedy"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2727,
+  "publicTestCount": 1,
+  "privateTestCount": 3,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1433_C. Dominant Piranha",
+    "url": "https://codeforces.com/problemset/problem/1433/C"
+  }
+}

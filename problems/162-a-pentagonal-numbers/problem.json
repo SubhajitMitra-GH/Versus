@@ -1,0 +1,23 @@
+{
+  "slug": "162-a-pentagonal-numbers",
+  "title": "Pentagonal numbers",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "*special",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 3.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 337,
+  "publicTestCount": 2,
+  "privateTestCount": 2,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "162_A. Pentagonal numbers",
+    "url": "https://codeforces.com/problemset/problem/162/A"
+  }
+}

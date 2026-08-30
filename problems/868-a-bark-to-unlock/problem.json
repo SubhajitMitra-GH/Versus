@@ -1,0 +1,24 @@
+{
+  "slug": "868-a-bark-to-unlock",
+  "title": "Bark to Unlock",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "brute force",
+    "implementation",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1792,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "868_A. Bark to Unlock",
+    "url": "https://codeforces.com/problemset/problem/868/A"
+  }
+}

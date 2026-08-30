@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: duel-service
+  datasource:
+    # Its own schema, not just its own tables. judge-service owns "public"; this service
+    # owns "duel" and cannot see the other's tables without qualifying them — the service
+    # boundary enforced by the database rather than by good intentions.
+    #
+    # It also fixes a real bug: sharing a schema made Flyway see judge-service's tables,
+    # assume the database was already at version 1, and silently skip this service's
+    # migration. Separate schema, separate history, no interference.
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/versus?currentSchema=duel}
+    username: ${DB_USER:versus}
+    password: ${DB_PASSWORD:versus}
+  flyway:
+    enabled: true
+    schemas: duel
+    default-schema: duel
+    create-schemas: true
+    baseline-on-migrate: false
+
+server:
+  port: ${PORT:8082}
+
+versus:
+  cors:
+    origins: ${CORS_ORIGINS:*}
+  judge:
+    url: ${JUDGE_SERVICE_URL:http://localhost:8081}
+  user:
+    url: ${USER_SERVICE_URL:http://localhost:8083}
+    # Must match user-service's versus.internal.api-key.
+    internal-api-key: ${INTERNAL_API_KEY:dev-internal-key-change-me}
+  auth:
+    # Must be byte-identical to user-service's secret — that shared secret is the whole
+    # reason this service can verify a token without calling user-service.
+    jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-before-deploying-anywhere-32+}
+    # Lets unauthenticated players duel as guests. Their duels are recorded but not rated.
+    # Turn off to require an account.
+    allow-guests: ${ALLOW_GUESTS:true}
+  duel:
+    # Rating band a duel picks its problem from. 800 is the easiest Codeforces tier.
+    # Overridable so a test or demo can pin the band and get a predictable problem.
+    min-rating: ${DUEL_MIN_RATING:800}
+    max-rating: ${DUEL_MAX_RATING:1000}
+    # A duel with nobody submitting cannot run forever; it ends and is recorded abandoned.
+    max-duration-minutes: 30
+
+logging:
+  level:
+    com.versus: INFO

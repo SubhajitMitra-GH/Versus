@@ -1,0 +1,25 @@
+{
+  "slug": "339-a-helpful-maths",
+  "title": "Helpful Maths",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "greedy",
+    "implementation",
+    "sortings",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1070,
+  "publicTestCount": 3,
+  "privateTestCount": 18,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "339_A. Helpful Maths",
+    "url": "https://codeforces.com/problemset/problem/339/A"
+  }
+}

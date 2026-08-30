@@ -1,0 +1,24 @@
+{
+  "slug": "300-a-array",
+  "title": "Array",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "constructive algorithms",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1390,
+  "publicTestCount": 2,
+  "privateTestCount": 18,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "300_A. Array",
+    "url": "https://codeforces.com/problemset/problem/300/A"
+  }
+}

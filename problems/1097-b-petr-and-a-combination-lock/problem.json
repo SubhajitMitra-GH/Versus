@@ -1,0 +1,24 @@
+{
+  "slug": "1097-b-petr-and-a-combination-lock",
+  "title": "Petr and a Combination Lock",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "bitmasks",
+    "brute force",
+    "dp"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1896,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1097_B. Petr and a Combination Lock",
+    "url": "https://codeforces.com/problemset/problem/1097/B"
+  }
+}

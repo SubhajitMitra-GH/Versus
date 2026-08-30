@@ -1,0 +1,22 @@
+{
+  "slug": "604-a-uncowed-forces",
+  "title": "Uncowed Forces",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2210,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "604_A. Uncowed Forces",
+    "url": "https://codeforces.com/problemset/problem/604/A"
+  }
+}

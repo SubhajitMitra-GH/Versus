@@ -1,0 +1,22 @@
+{
+  "slug": "985-a-chess-placing",
+  "title": "Chess Placing",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1614,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "985_A. Chess Placing",
+    "url": "https://codeforces.com/problemset/problem/985/A"
+  }
+}

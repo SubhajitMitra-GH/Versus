@@ -1,0 +1,23 @@
+{
+  "slug": "1334-a-level-statistics",
+  "title": "Level Statistics",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 3071,
+  "publicTestCount": 1,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1334_A. Level Statistics",
+    "url": "https://codeforces.com/problemset/problem/1334/A"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "1392-b-omkar-and-infinity-clock",
+  "title": "Omkar and Infinity Clock",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1535,
+  "publicTestCount": 1,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1392_B. Omkar and Infinity Clock",
+    "url": "https://codeforces.com/problemset/problem/1392/B"
+  }
+}

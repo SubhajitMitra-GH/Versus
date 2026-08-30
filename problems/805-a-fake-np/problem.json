@@ -1,0 +1,23 @@
+{
+  "slug": "805-a-fake-np",
+  "title": "Fake NP",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "greedy",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 916,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "805_A. Fake NP",
+    "url": "https://codeforces.com/problemset/problem/805/A"
+  }
+}

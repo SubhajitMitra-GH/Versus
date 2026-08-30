@@ -1,0 +1,23 @@
+{
+  "slug": "779-a-pupils-redistribution",
+  "title": "Pupils Redistribution",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "constructive algorithms",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1841,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "779_A. Pupils Redistribution",
+    "url": "https://codeforces.com/problemset/problem/779/A"
+  }
+}

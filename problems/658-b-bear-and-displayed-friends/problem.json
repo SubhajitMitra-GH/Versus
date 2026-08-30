@@ -1,0 +1,22 @@
+{
+  "slug": "658-b-bear-and-displayed-friends",
+  "title": "Bear and Displayed Friends",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 3105,
+  "publicTestCount": 2,
+  "privateTestCount": 3,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "658_B. Bear and Displayed Friends",
+    "url": "https://codeforces.com/problemset/problem/658/B"
+  }
+}

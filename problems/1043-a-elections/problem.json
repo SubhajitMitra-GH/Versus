@@ -1,0 +1,23 @@
+{
+  "slug": "1043-a-elections",
+  "title": "Elections",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1739,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1043_A. Elections",
+    "url": "https://codeforces.com/problemset/problem/1043/A"
+  }
+}

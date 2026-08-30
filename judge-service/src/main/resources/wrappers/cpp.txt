@@ -1,0 +1,129 @@
+// Versus test wrapper. Generated per submission; never written by a player.
+//
+// Judge0 compiles the source and builds a fresh sandbox per submission, so one submission
+// per test recompiles the identical program N times — ~680ms per test measured here.
+// This wrapper is what Judge0 compiles; inside it we compile the player's program ONCE
+// and then run the built binary once per input.
+//
+// A compiled C++ binary starts in ~5ms, so after the single compile the per-test cost is
+// almost nothing. Each run is a separate process, so no state leaks between tests and an
+// infinite loop can be killed outright (via coreutils `timeout`).
+//
+// SECURITY: nothing about the expected answers is in here — the player's code runs in
+// this same sandbox and can read this file. Correctness is decided on the server.
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+static const char *PLAYER_SOURCE_B64 = "__PLAYER_SOURCE__";
+static const char *INPUTS_B64[] = __INPUTS__;
+static const int INPUT_COUNT = sizeof(INPUTS_B64) / sizeof(INPUTS_B64[0]);
+static const double TIME_LIMIT_SECONDS = __TIME_LIMIT__;
+static const size_t MAX_OUTPUT_BYTES = 200000;
+static const char *RESULT_MARKER = "__VERSUS_RESULT__";
+
+static const char *B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+static std::string b64_decode(const std::string &in) {
+    std::vector<int> table(256, -1);
+    for (int i = 0; i < 64; i++) table[(unsigned char) B64[i]] = i;
+    std::string out;
+    int value = 0, bits = -8;
+    for (unsigned char c : in) {
+        if (table[c] == -1) continue;                 // skip '=' and any whitespace
+        value = (value << 6) + table[c];
+        bits += 6;
+        if (bits >= 0) {
+            out.push_back(char((value >> bits) & 0xFF));
+            bits -= 8;
+        }
+    }
+    return out;
+}
+
+static std::string b64_encode(const std::string &in) {
+    std::string out;
+    int value = 0, bits = -6;
+    for (unsigned char c : in) {
+        value = (value << 8) + c;
+        bits += 8;
+        while (bits >= 0) {
+            out.push_back(B64[(value >> bits) & 0x3F]);
+            bits -= 6;
+        }
+    }
+    if (bits > -6) out.push_back(B64[((value << 8) >> (bits + 8)) & 0x3F]);
+    while (out.size() % 4) out.push_back('=');
+    return out;
+}
+
+static std::string read_file(const std::string &path) {
+    std::ifstream file(path, std::ios::binary);
+    std::ostringstream buffer;
+    buffer << file.rdbuf();
+    std::string content = buffer.str();
+    if (content.size() > MAX_OUTPUT_BYTES) content.resize(MAX_OUTPUT_BYTES);
+    return content;
+}
+
+static void write_file(const std::string &path, const std::string &content) {
+    std::ofstream file(path, std::ios::binary);
+    file.write(content.data(), (std::streamsize) content.size());
+}
+
+int main() {
+    std::vector<std::string> results;
+
+    write_file("player.cpp", b64_decode(PLAYER_SOURCE_B64));
+
+    // The one compile. Everything after this just starts an already-built binary.
+    int compiled = system("g++ -O2 -std=c++17 -o player player.cpp 2> compile.err");
+    if (compiled != 0) {
+        results.push_back("{\"status\":\"COMPILE_ERROR\",\"ms\":0,\"stderr\":\""
+                          + b64_encode(read_file("compile.err")) + "\"}");
+    } else {
+        for (int i = 0; i < INPUT_COUNT; i++) {
+            write_file("input.txt", b64_decode(INPUTS_B64[i]));
+
+            // `timeout` sends SIGKILL after the limit and reports 124, which is how an
+            // infinite loop gets caught without this wrapper having to police it.
+            char command[256];
+            snprintf(command, sizeof(command),
+                     "timeout %.3f ./player < input.txt > out.txt 2> err.txt",
+                     TIME_LIMIT_SECONDS);
+
+            clock_t started = clock();
+            int status = system(command);
+            int elapsed_ms = (int) ((clock() - started) * 1000 / CLOCKS_PER_SEC);
+            int code = WEXITSTATUS(status);
+
+            std::ostringstream entry;
+            if (code == 124 || code == 137) {
+                entry << "{\"status\":\"TIMEOUT\",\"ms\":" << (int) (TIME_LIMIT_SECONDS * 1000) << "}";
+                results.push_back(entry.str());
+                break;
+            }
+            if (code != 0) {
+                entry << "{\"status\":\"ERROR\",\"ms\":" << elapsed_ms << ",\"exit\":" << code
+                      << ",\"stderr\":\"" << b64_encode(read_file("err.txt")) << "\"}";
+                results.push_back(entry.str());
+                break;
+            }
+            entry << "{\"status\":\"OK\",\"ms\":" << elapsed_ms
+                  << ",\"stdout\":\"" << b64_encode(read_file("out.txt")) << "\"}";
+            results.push_back(entry.str());
+        }
+    }
+
+    std::cout << "\n" << RESULT_MARKER << "\n[";
+    for (size_t i = 0; i < results.size(); i++) {
+        if (i) std::cout << ",";
+        std::cout << results[i];
+    }
+    std::cout << "]" << std::endl;
+    return 0;
+}

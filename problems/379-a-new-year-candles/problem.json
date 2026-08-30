@@ -1,0 +1,22 @@
+{
+  "slug": "379-a-new-year-candles",
+  "title": "New Year Candles",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 994,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "379_A. New Year Candles",
+    "url": "https://codeforces.com/problemset/problem/379/A"
+  }
+}

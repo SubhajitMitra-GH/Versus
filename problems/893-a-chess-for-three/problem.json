@@ -1,0 +1,22 @@
+{
+  "slug": "893-a-chess-for-three",
+  "title": "Chess For Three",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1775,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "893_A. Chess For Three",
+    "url": "https://codeforces.com/problemset/problem/893/A"
+  }
+}

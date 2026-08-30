@@ -1,0 +1,23 @@
+{
+  "slug": "1230-a-dawid-and-bags-of-candies",
+  "title": "Dawid and Bags of Candies",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1066,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1230_A. Dawid and Bags of Candies",
+    "url": "https://codeforces.com/problemset/problem/1230/A"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "1398-a-bad-triangle",
+  "title": "Bad Triangle",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "geometry",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1500,
+  "publicTestCount": 1,
+  "privateTestCount": 11,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1398_A. Bad Triangle",
+    "url": "https://codeforces.com/problemset/problem/1398/A"
+  }
+}

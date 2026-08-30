@@ -1,0 +1,22 @@
+{
+  "slug": "1101-a-minimum-integer",
+  "title": "Minimum Integer",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 677,
+  "publicTestCount": 1,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1101_A. Minimum Integer",
+    "url": "https://codeforces.com/problemset/problem/1101/A"
+  }
+}

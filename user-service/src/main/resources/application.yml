@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/versus?currentSchema=users}
+    username: ${DB_USER:versus}
+    password: ${DB_PASSWORD:versus}
+  flyway:
+    enabled: true
+    schemas: users
+    default-schema: users
+    create-schemas: true
+
+server:
+  port: ${PORT:8083}
+
+versus:
+  auth:
+    # DEVELOPMENT DEFAULT ONLY. Anyone with this string can mint a token for any player.
+    # Must be a real secret from the environment before this is deployed anywhere.
+    jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-before-deploying-anywhere-32+}
+    token-hours: ${TOKEN_HOURS:24}
+  internal:
+    # Shared secret for service-to-service calls (duel-service reporting duel results).
+    # Crude but honest: it keeps the rating endpoint off the public internet's reach
+    # without pretending to be a full service-mesh identity system.
+    api-key: ${INTERNAL_API_KEY:dev-internal-key-change-me}
+
+logging:
+  level:
+    com.versus: INFO

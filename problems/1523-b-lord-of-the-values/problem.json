@@ -1,0 +1,22 @@
+{
+  "slug": "1523-b-lord-of-the-values",
+  "title": "Lord of the Values",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "constructive algorithms"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 3582,
+  "publicTestCount": 1,
+  "privateTestCount": 1,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1523_B. Lord of the Values",
+    "url": "https://codeforces.com/problemset/problem/1523/B"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "789-a-anastasia-and-pebbles",
+  "title": "Anastasia and pebbles",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1994,
+  "publicTestCount": 2,
+  "privateTestCount": 7,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "789_A. Anastasia and pebbles",
+    "url": "https://codeforces.com/problemset/problem/789/A"
+  }
+}

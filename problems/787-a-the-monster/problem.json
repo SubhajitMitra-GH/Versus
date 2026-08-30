@@ -1,0 +1,24 @@
+{
+  "slug": "787-a-the-monster",
+  "title": "The Monster",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "brute force",
+    "math",
+    "number theory"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1051,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "787_A. The Monster",
+    "url": "https://codeforces.com/problemset/problem/787/A"
+  }
+}

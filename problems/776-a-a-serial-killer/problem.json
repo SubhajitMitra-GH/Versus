@@ -1,0 +1,24 @@
+{
+  "slug": "776-a-a-serial-killer",
+  "title": "A Serial Killer",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "brute force",
+    "implementation",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2117,
+  "publicTestCount": 2,
+  "privateTestCount": 10,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "776_A. A Serial Killer",
+    "url": "https://codeforces.com/problemset/problem/776/A"
+  }
+}

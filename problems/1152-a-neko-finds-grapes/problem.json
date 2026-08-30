@@ -1,0 +1,24 @@
+{
+  "slug": "1152-a-neko-finds-grapes",
+  "title": "Neko Finds Grapes",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "greedy",
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1512,
+  "publicTestCount": 3,
+  "privateTestCount": 17,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1152_A. Neko Finds Grapes",
+    "url": "https://codeforces.com/problemset/problem/1152/A"
+  }
+}

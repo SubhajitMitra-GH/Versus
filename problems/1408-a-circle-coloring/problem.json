@@ -1,0 +1,22 @@
+{
+  "slug": "1408-a-circle-coloring",
+  "title": "Circle Coloring",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "constructive algorithms"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2251,
+  "publicTestCount": 1,
+  "privateTestCount": 1,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1408_A. Circle Coloring",
+    "url": "https://codeforces.com/problemset/problem/1408/A"
+  }
+}

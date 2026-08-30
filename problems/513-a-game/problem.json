@@ -1,0 +1,23 @@
+{
+  "slug": "513-a-game",
+  "title": "Game",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "constructive algorithms",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1158,
+  "publicTestCount": 2,
+  "privateTestCount": 18,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "513_A. Game",
+    "url": "https://codeforces.com/problemset/problem/513/A"
+  }
+}

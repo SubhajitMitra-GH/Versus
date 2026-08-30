@@ -1,0 +1,27 @@
+{
+  "slug": "489-b-bersu-ball",
+  "title": "BerSU Ball",
+  "difficulty": "UNKNOWN",
+  "rating": 1200,
+  "tags": [
+    "dfs and similar",
+    "dp",
+    "graph matchings",
+    "greedy",
+    "sortings",
+    "two pointers"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1157,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "489_B. BerSU Ball",
+    "url": "https://codeforces.com/problemset/problem/489/B"
+  }
+}

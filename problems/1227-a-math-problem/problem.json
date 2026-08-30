@@ -1,0 +1,22 @@
+{
+  "slug": "1227-a-math-problem",
+  "title": "Math Problem",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1767,
+  "publicTestCount": 1,
+  "privateTestCount": 4,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1227_A. Math Problem",
+    "url": "https://codeforces.com/problemset/problem/1227/A"
+  }
+}

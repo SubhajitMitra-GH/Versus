@@ -1,0 +1,22 @@
+{
+  "slug": "835-a-key-races",
+  "title": "Key races",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2096,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "835_A. Key races",
+    "url": "https://codeforces.com/problemset/problem/835/A"
+  }
+}

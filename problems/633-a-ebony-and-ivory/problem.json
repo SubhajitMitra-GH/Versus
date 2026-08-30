@@ -1,0 +1,24 @@
+{
+  "slug": "633-a-ebony-and-ivory",
+  "title": "Ebony and Ivory",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "math",
+    "number theory"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1121,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "633_A. Ebony and Ivory",
+    "url": "https://codeforces.com/problemset/problem/633/A"
+  }
+}

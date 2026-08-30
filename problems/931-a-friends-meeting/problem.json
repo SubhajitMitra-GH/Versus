@@ -1,0 +1,25 @@
+{
+  "slug": "931-a-friends-meeting",
+  "title": "Friends Meeting",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force",
+    "greedy",
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1900,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "931_A. Friends Meeting",
+    "url": "https://codeforces.com/problemset/problem/931/A"
+  }
+}

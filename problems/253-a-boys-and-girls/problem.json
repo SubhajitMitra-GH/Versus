@@ -1,0 +1,22 @@
+{
+  "slug": "253-a-boys-and-girls",
+  "title": "Boys and Girls",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "greedy"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1170,
+  "publicTestCount": 2,
+  "privateTestCount": 21,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "253_A. Boys and Girls",
+    "url": "https://codeforces.com/problemset/problem/253/A"
+  }
+}

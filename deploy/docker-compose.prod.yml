@@ -1,0 +1,117 @@
+# The application box. Judge0 is NOT here — it runs untrusted code and lives on its own
+# instance, reachable only from this box's security group.
+#
+# Secrets come from a .env file next to this one, never from this file. See .env.example.
+services:
+  postgres:
+    image: postgres:16.2
+    restart: always
+    environment:
+      POSTGRES_DB: versus
+      POSTGRES_USER: versus
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # No ports published. Only containers on this network can reach the database, so it
+    # is not exposed to the internet even if the security group were misconfigured.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U versus"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 320M
+
+  redis:
+    image: redis:7.2.4
+    restart: always
+    # Holds the gateway's rate-limit counters. Not published; only the gateway needs it.
+    deploy:
+      resources:
+        limits:
+          memory: 96M
+
+  judge-service:
+    image: ${REGISTRY}/judge-service:${TAG:-latest}
+    restart: always
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/versus
+      DB_USER: versus
+      DB_PASSWORD: ${DB_PASSWORD}
+      JUDGE0_URL: ${JUDGE0_URL:?JUDGE0_URL is required}
+      PROBLEMS_DIR: /problems
+      PORT: 8081
+    volumes:
+      - ../problems:/problems:ro
+    deploy:
+      resources:
+        limits:
+          memory: 420M
+
+  user-service:
+    image: ${REGISTRY}/user-service:${TAG:-latest}
+    restart: always
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/versus?currentSchema=users
+      DB_USER: versus
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?INTERNAL_API_KEY is required}
+      PORT: 8083
+    deploy:
+      resources:
+        limits:
+          memory: 380M
+
+  duel-service:
+    image: ${REGISTRY}/duel-service:${TAG:-latest}
+    restart: always
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/versus?currentSchema=duel
+      DB_USER: versus
+      DB_PASSWORD: ${DB_PASSWORD}
+      JUDGE_SERVICE_URL: http://judge-service:8081
+      USER_SERVICE_URL: http://user-service:8083
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      ALLOW_GUESTS: ${ALLOW_GUESTS:-true}
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:-*}
+      PORT: 8082
+    deploy:
+      resources:
+        limits:
+          memory: 420M
+
+  gateway:
+    image: ${REGISTRY}/gateway:${TAG:-latest}
+    restart: always
+    depends_on: [judge-service, user-service, duel-service, redis]
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      USER_SERVICE_URL: http://user-service:8083
+      JUDGE_SERVICE_URL: http://judge-service:8081
+      DUEL_SERVICE_URL: http://duel-service:8082
+      DUEL_SERVICE_WS_URL: ws://duel-service:8082
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:-*}
+      RATE_LIMIT_PER_SECOND: ${RATE_LIMIT_PER_SECOND:-20}
+      PORT: 8080
+    # The only service reachable from outside. Everything else talks over the internal
+    # docker network and publishes no ports at all.
+    ports:
+      - "80:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 380M
+
+volumes:
+  pgdata:

@@ -1,0 +1,22 @@
+{
+  "slug": "618-b-guess-the-permutation",
+  "title": "Guess the Permutation",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "constructive algorithms"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1311,
+  "publicTestCount": 2,
+  "privateTestCount": 5,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "618_B. Guess the Permutation",
+    "url": "https://codeforces.com/problemset/problem/618/B"
+  }
+}

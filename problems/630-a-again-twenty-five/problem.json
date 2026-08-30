@@ -1,0 +1,22 @@
+{
+  "slug": "630-a-again-twenty-five",
+  "title": "Again Twenty Five!",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "number theory"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 0.5,
+  "memoryLimitKb": 62500,
+  "descriptionChars": 715,
+  "publicTestCount": 1,
+  "privateTestCount": 4,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "630_A. Again Twenty Five!",
+    "url": "https://codeforces.com/problemset/problem/630/A"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "977-b-two-gram",
+  "title": "Two-gram",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "implementation",
+    "strings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1217,
+  "publicTestCount": 2,
+  "privateTestCount": 20,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "977_B. Two-gram",
+    "url": "https://codeforces.com/problemset/problem/977/B"
+  }
+}

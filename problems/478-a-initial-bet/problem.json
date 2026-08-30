@@ -1,0 +1,22 @@
+{
+  "slug": "478-a-initial-bet",
+  "title": "Initial Bet",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1426,
+  "publicTestCount": 2,
+  "privateTestCount": 17,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "478_A. Initial Bet",
+    "url": "https://codeforces.com/problemset/problem/478/A"
+  }
+}

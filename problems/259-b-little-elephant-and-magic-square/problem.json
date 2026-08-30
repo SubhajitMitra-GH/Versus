@@ -1,0 +1,23 @@
+{
+  "slug": "259-b-little-elephant-and-magic-square",
+  "title": "Little Elephant and Magic Square",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1697,
+  "publicTestCount": 2,
+  "privateTestCount": 22,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "259_B. Little Elephant and Magic Square",
+    "url": "https://codeforces.com/problemset/problem/259/B"
+  }
+}

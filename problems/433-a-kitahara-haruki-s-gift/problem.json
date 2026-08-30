@@ -1,0 +1,23 @@
+{
+  "slug": "433-a-kitahara-haruki-s-gift",
+  "title": "Kitahara Haruki's Gift",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "brute force",
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1177,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "433_A. Kitahara Haruki's Gift",
+    "url": "https://codeforces.com/problemset/problem/433/A"
+  }
+}

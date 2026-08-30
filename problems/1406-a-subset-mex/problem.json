@@ -1,0 +1,24 @@
+{
+  "slug": "1406-a-subset-mex",
+  "title": "Subset Mex",
+  "difficulty": "UNKNOWN",
+  "rating": 900,
+  "tags": [
+    "greedy",
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 500000,
+  "descriptionChars": 1516,
+  "publicTestCount": 1,
+  "privateTestCount": 2,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1406_A. Subset Mex",
+    "url": "https://codeforces.com/problemset/problem/1406/A"
+  }
+}

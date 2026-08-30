@@ -1,0 +1,23 @@
+{
+  "slug": "120-c-winnie-the-pooh-and-honey",
+  "title": "Winnie-the-Pooh and honey",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 1082,
+  "publicTestCount": 1,
+  "privateTestCount": 19,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "120_C. Winnie-the-Pooh and honey",
+    "url": "https://codeforces.com/problemset/problem/120/C"
+  }
+}

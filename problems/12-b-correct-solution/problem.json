@@ -1,0 +1,23 @@
+{
+  "slug": "12-b-correct-solution",
+  "title": "Correct Solution?",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "implementation",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 878,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "12_B. Correct Solution?",
+    "url": "https://codeforces.com/problemset/problem/12/B"
+  }
+}

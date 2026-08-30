@@ -1,0 +1,24 @@
+{
+  "slug": "195-a-let-s-watch-football",
+  "title": "Let's Watch Football",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "binary search",
+    "brute force",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2690,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "195_A. Let's Watch Football",
+    "url": "https://codeforces.com/problemset/problem/195/A"
+  }
+}

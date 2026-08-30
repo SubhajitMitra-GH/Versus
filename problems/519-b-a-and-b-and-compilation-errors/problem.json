@@ -1,0 +1,24 @@
+{
+  "slug": "519-b-a-and-b-and-compilation-errors",
+  "title": "A and B and Compilation Errors",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "data structures",
+    "implementation",
+    "sortings"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2179,
+  "publicTestCount": 2,
+  "privateTestCount": 9,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "519_B. A and B and Compilation Errors",
+    "url": "https://codeforces.com/problemset/problem/519/B"
+  }
+}

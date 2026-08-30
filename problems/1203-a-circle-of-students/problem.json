@@ -1,0 +1,22 @@
+{
+  "slug": "1203-a-circle-of-students",
+  "title": "Circle of Students",
+  "difficulty": "UNKNOWN",
+  "rating": 1000,
+  "tags": [
+    "implementation"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2010,
+  "publicTestCount": 1,
+  "privateTestCount": 2,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1203_A. Circle of Students",
+    "url": "https://codeforces.com/problemset/problem/1203/A"
+  }
+}

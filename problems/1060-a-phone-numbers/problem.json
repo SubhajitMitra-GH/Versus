@@ -1,0 +1,22 @@
+{
+  "slug": "1060-a-phone-numbers",
+  "title": "Phone Numbers",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 2.0,
+  "memoryLimitKb": 500000,
+  "descriptionChars": 1339,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1060_A. Phone Numbers",
+    "url": "https://codeforces.com/problemset/problem/1060/A"
+  }
+}

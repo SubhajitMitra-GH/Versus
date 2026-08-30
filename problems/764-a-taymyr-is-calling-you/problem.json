@@ -1,0 +1,24 @@
+{
+  "slug": "764-a-taymyr-is-calling-you",
+  "title": "Taymyr is calling you",
+  "difficulty": "UNKNOWN",
+  "rating": 800,
+  "tags": [
+    "brute force",
+    "implementation",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 249023,
+  "descriptionChars": 1145,
+  "publicTestCount": 3,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "764_A. Taymyr is calling you",
+    "url": "https://codeforces.com/problemset/problem/764/A"
+  }
+}

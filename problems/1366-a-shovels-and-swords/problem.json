@@ -1,0 +1,24 @@
+{
+  "slug": "1366-a-shovels-and-swords",
+  "title": "Shovels and Swords",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [
+    "binary search",
+    "greedy",
+    "math"
+  ],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 977,
+  "publicTestCount": 1,
+  "privateTestCount": 7,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "1366_A. Shovels and Swords",
+    "url": "https://codeforces.com/problemset/problem/1366/A"
+  }
+}

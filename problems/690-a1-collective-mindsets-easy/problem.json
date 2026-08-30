@@ -1,0 +1,20 @@
+{
+  "slug": "690-a1-collective-mindsets-easy",
+  "title": "Collective Mindsets (easy)",
+  "difficulty": "UNKNOWN",
+  "rating": 1100,
+  "tags": [],
+  "ioStyle": "STDIN_STDOUT",
+  "timeLimitSeconds": 1.0,
+  "memoryLimitKb": 250000,
+  "descriptionChars": 2555,
+  "publicTestCount": 2,
+  "privateTestCount": 25,
+  "source": {
+    "dataset": "deepmind/code_contests",
+    "license": "CC BY 4.0",
+    "origin": "Codeforces",
+    "originalName": "690_A1. Collective Mindsets (easy)",
+    "url": "https://codeforces.com/problemset/problem/690/A1"
+  }
+}

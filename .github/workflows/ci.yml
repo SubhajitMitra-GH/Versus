@@ -1,0 +1,53 @@
+name: CI
+
+# Runs on every push and pull request. The point is to find a broken build before it
+# reaches a server, not after.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build all modules
+        run: mvn -B clean install
+
+      - name: Check every service jar was produced
+        run: |
+          for service in gateway judge-service duel-service user-service; do
+            test -f "$service/target/$service.jar" || { echo "missing $service.jar"; exit 1; }
+          done
+
+      # A deploy with a placeholder secret has no authentication at all and looks fine
+      # while it happens. SecretGuard stops the app booting; this stops the placeholder
+      # ever being committed as a real value.
+      - name: Refuse committed real secrets
+        run: |
+          if grep -rIn --include='*.env' --exclude='*.example' 'JWT_SECRET=.\+' . ; then
+            echo "A .env with a real secret is committed."; exit 1
+          fi
+
+      - name: Verify the app refuses to start with placeholder secrets
+        run: |
+          set +e
+          output=$(SPRING_PROFILES_ACTIVE=prod timeout 60 java -jar user-service/target/user-service.jar 2>&1)
+          echo "$output" | grep -q "REFUSING TO START" \
+            && echo "SecretGuard works" \
+            || { echo "SecretGuard did NOT block a placeholder secret"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jars
+          path: '*/target/*.jar'
+          retention-days: 5
