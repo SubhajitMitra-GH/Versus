@@ -29,4 +29,29 @@
              runtime. spring-boot-starter-parent sets it; our own parent must too. -->
         <maven.compiler.parameters>true</maven.compiler.parameters>
     </properties>
+
+    <!-- Declared here so every module gets the same JUnit version without each
+         one repeating it. Spring Boot's dependency list decides the version, so
+         it can never drift out of step with the framework. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Inherited by every module. `test` scope means it is on the classpath
+         while tests compile and run, and is absent from the shipped jars. -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>

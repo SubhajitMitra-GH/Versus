@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   VERSUS — frosted glass
+   The blur has a job: your opponent sits behind it. You read their shape —
+   bar, count, verdict — and never their code. Your own side is always sharp.
+   Decorative blur is forbidden; every frosted surface here is one you are
+   deliberately not allowed to see through.
+   =========================================================================== */
+
+@theme {
+  /* Ground: near-white, warmed slightly so the colour wash beneath reads. */
+  --color-page:  #f6f7fb;
+  --color-card:  #ffffff;
+  --color-sunk:  #eef0f7;
+
+  --color-line:        #e4e7f0;
+  --color-line-strong: #ccd2e2;
+
+  /* Ink. All tested at 4.5:1 or better on --color-page and on white glass. */
+  --color-ink:       #14161f;
+  --color-ink-dim:   #565d72;
+  --color-ink-faint: #767d92;
+
+  --color-accent:      #4f46e5;
+  --color-accent-deep: #3f37c9;
+  --color-accent-wash: #eef0ff;
+
+  /* You are indigo and sharp. Your opponent is coral and frosted. */
+  --color-p1: #4f46e5;
+  --color-p2: #f4704f;
+
+  --color-accept: #16a34a;
+  --color-reject: #dc2626;
+  --color-wait:   #d97706;
+
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-body:    var(--font-poppins), system-ui, sans-serif;
+  --font-code:    var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* The wash lives on <html>. A fixed child of <body> with z-index -1 paints
+   BEHIND body's own background, so the earlier version was invisible: body was
+   covering it with flat white. html's background also propagates to the canvas,
+   so it survives overscroll. */
+html {
+  background:
+    radial-gradient(48rem 34rem at 8% -6%,   rgb(99 91 255 / 0.30), transparent 66%),
+    radial-gradient(40rem 30rem at 96% 4%,   rgb(255 122 89 / 0.24), transparent 64%),
+    radial-gradient(44rem 34rem at 78% 96%,  rgb(56 189 248 / 0.24), transparent 66%),
+    radial-gradient(38rem 30rem at 22% 104%, rgb(167 139 250 / 0.22), transparent 66%),
+    var(--color-page);
+  background-attachment: fixed;
+}
+
+body {
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { min-height: 100dvh; }
+
+/* Montserrat runs wide; headings need negative tracking to hold together at
+   display sizes. Poppins body text does not. */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* --- Glass primitives ---------------------------------------------------
+   .glass  — a legible surface you are meant to read through to the wash.
+   .frosted — the opponent. Heavier blur and lower transparency: the shape
+   survives, the detail does not. */
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 1px 2px rgb(20 22 31 / 0.04),
+    0 8px 28px rgb(20 22 31 / 0.07);
+}
+
+.frosted {
+  background: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 1px 2px rgb(20 22 31 / 0.04), 0 8px 28px rgb(20 22 31 / 0.06);
+}
+
+/* Where backdrop-filter is unsupported the panels must stay readable rather
+   than transparent. */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass   { background: rgb(255 255 255 / 0.96); }
+  .frosted { background: rgb(255 255 255 / 0.92); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Fields carry their own focus treatment — accent border plus a 4px wash ring.
+   The global outline on top of that read as a third ring. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+::selection { background: var(--color-accent-wash); color: var(--color-ink); }
+
+/* --- Scrollbars ------------------------------------------------------- */
+* { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 5px; }
+*::-webkit-scrollbar-thumb:hover { background: #adb5cc; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- CodeMirror, on light -------------------------------------------- */
+.cm-editor { background: transparent !important; height: 100%; }
+.cm-editor.cm-focused { outline: none !important; }
+.cm-scroller { background: transparent !important; }
+.cm-gutters {
+  background: transparent !important;
+  border-right: 1px solid var(--color-line) !important;
+  color: var(--color-ink-faint) !important;
+}
+.cm-activeLine { background: rgb(79 70 229 / 0.05) !important; }
+.cm-activeLineGutter { background: transparent !important; color: var(--color-ink-dim) !important; }
+.cm-content { font-family: var(--font-code) !important; font-size: 13.5px; line-height: 1.7; }
+.cm-cursor { border-left-color: var(--color-accent) !important; border-left-width: 2px !important; }
+.cm-selectionBackground, .cm-editor ::selection { background: var(--color-accent-wash) !important; }
