@@ -34,7 +34,7 @@ services:
           memory: 96M
 
   judge-service:
-    image: ${REGISTRY}/judge-service:${TAG:-latest}
+    image: ${REGISTRY}/versus/judge-service:${TAG:-latest}
     restart: always
     depends_on:
       postgres: { condition: service_healthy }
@@ -53,7 +53,7 @@ services:
           memory: 420M
 
   user-service:
-    image: ${REGISTRY}/user-service:${TAG:-latest}
+    image: ${REGISTRY}/versus/user-service:${TAG:-latest}
     restart: always
     depends_on:
       postgres: { condition: service_healthy }
@@ -70,7 +70,7 @@ services:
           memory: 380M
 
   duel-service:
-    image: ${REGISTRY}/duel-service:${TAG:-latest}
+    image: ${REGISTRY}/versus/duel-service:${TAG:-latest}
     restart: always
     depends_on:
       postgres: { condition: service_healthy }
@@ -90,11 +90,20 @@ services:
         limits:
           memory: 420M
 
+  # The frontend: a static bundle behind nginx. No Node runtime, so it costs the
+  # box about 10 MB. The gateway is the only thing that talks to it.
+  web:
+    image: ${REGISTRY}/versus/web:${TAG:-latest}
+    restart: unless-stopped
+    expose:
+      - "80"
+
   gateway:
-    image: ${REGISTRY}/gateway:${TAG:-latest}
+    image: ${REGISTRY}/versus/gateway:${TAG:-latest}
     restart: always
-    depends_on: [judge-service, user-service, duel-service, redis]
+    depends_on: [judge-service, user-service, duel-service, redis, web]
     environment:
+      WEB_URL: http://web:80
       REDIS_HOST: redis
       REDIS_PORT: 6379
       USER_SERVICE_URL: http://user-service:8083

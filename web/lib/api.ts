@@ -7,12 +7,24 @@
  * moment this is deployed behind the real gateway.
  */
 
+/**
+ * In development the UI runs on :3000 and the gateway on :8080, so it needs an
+ * absolute URL. In production the gateway serves this bundle itself, so the API
+ * is same-origin and the base is empty — which also means the deployed site
+ * works on any address without a rebuild.
+ *
+ * Set NEXT_PUBLIC_API_URL="" at build time to choose same-origin. It is checked
+ * with ?? rather than || precisely so that an empty string is honoured.
+ */
 export const API =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 export function wsURL(path: string): string {
-  const base = API.replace(/^http/, "ws");
-  return `${base}${path}`;
+  if (API) return `${API.replace(/^http/, "ws")}${path}`;
+  // Same-origin: derive the socket URL from the page. Using the page's protocol
+  // means this upgrades itself to wss:// the day HTTPS is added.
+  const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+  return `${proto}//${window.location.host}${path}`;
 }
 
 /* --- session ---------------------------------------------------------- */

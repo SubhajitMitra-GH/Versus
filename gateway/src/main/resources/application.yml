@@ -23,9 +23,19 @@ spring:
           predicates:
             - Path=/ws/**
 
-        # Everything else — the duel API and the UI itself.
-        - id: duel-and-ui
+        # duel-service's own REST API. This has to be listed before the catch-all
+        # below, or the frontend would swallow it.
+        - id: duel-api
           uri: ${DUEL_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/duels/**,/health
+
+        # Everything else is the frontend: a static bundle served by nginx.
+        # Serving it from the same origin as the API means the browser makes only
+        # relative requests, so there is no CORS to configure and no build-time
+        # URL to keep in step with the deployment.
+        - id: web-ui
+          uri: ${WEB_URL:http://localhost:3000}
           predicates:
             - Path=/**
 

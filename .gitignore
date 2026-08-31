@@ -35,3 +35,5 @@ node_modules/
 out/
 next-env.d.ts
 web/shots/*.png
+deploy/terraform/tfplan
+deploy/terraform/*.tfplan

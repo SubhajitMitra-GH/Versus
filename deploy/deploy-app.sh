@@ -33,11 +33,11 @@ REGION="$(grep -E '^REGISTRY=' "$HERE/.env" | cut -d= -f2 | cut -d. -f4)"
 $SSH "set -a; . /opt/versus/deploy/.env; set +a
   aws ecr get-login-password --region $REGION \
     | sudo docker login --username AWS --password-stdin \$REGISTRY
-  cd /opt/versus/deploy && sudo -E docker compose -f docker-compose.prod.yml pull"
+  cd /opt/versus/deploy && sudo -E HOME=/root docker compose -f docker-compose.prod.yml pull"
 
 echo "==> starting"
 $SSH 'cd /opt/versus/deploy && set -a && . ./.env && set +a &&
-      sudo -E SPRING_PROFILES_ACTIVE=prod docker compose -f docker-compose.prod.yml up -d'
+      sudo -E HOME=/root SPRING_PROFILES_ACTIVE=prod docker compose -f docker-compose.prod.yml up -d'
 
 echo "==> health check"
 for i in $(seq 1 30); do

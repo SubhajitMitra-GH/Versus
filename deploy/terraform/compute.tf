@@ -10,7 +10,7 @@ resource "aws_key_pair" "operator" {
 # Image registry. ECR rather than Docker Hub so images are private and pulls need no
 # credentials beyond the instance's own IAM role.
 resource "aws_ecr_repository" "services" {
-  for_each = toset(["gateway", "judge-service", "duel-service", "user-service"])
+  for_each = toset(["gateway", "judge-service", "duel-service", "user-service", "web"])
 
   name                 = "${var.project}/${each.key}"
   image_tag_mutability = "MUTABLE"
