@@ -63,19 +63,32 @@ who won, ratings. This is the product. Everything else is setup.
   and burst-throttling makes execution times inconsistent, which is fatal for a
   judge that must report fair timings). Rejected Cloudflare R2 (object storage,
   cannot execute code).
-- **One box runs everything** (Judge0 + our services + Postgres + Redis) via
-  Docker Compose. ~$20/mo total.
+- **Revised at step 6: TWO boxes, not one.** ~$35/mo total.
+  The original plan was one box running everything. Building it changed the
+  answer, for two reasons:
+  - **Security.** The judge box runs code written by strangers, and Judge0 has
+    had sandbox-escape bugs. Keeping it away from the database, the password
+    hashes and the token signing key means a compromise there steals nothing.
+    Judge0's port accepts connections only from the app box's security group,
+    and the judge box carries no IAM role, so there are no AWS credentials on it.
+  - **Capacity.** Judge0 leaves ~880 MB free on a t3.small. Four JVMs plus
+    Postgres do not fit in that.
   This is still a microservices project: microservices is about how the code is
   split (separate services, own data, network calls), not how many machines.
-  Splitting across ECS Fargate + RDS + ElastiCache would be ~$100+/mo for no
-  benefit at this scale. Step 6 upgrades the deployment without rewriting code.
+  Splitting further across ECS Fargate + RDS + ElastiCache would be ~$100+/mo for
+  no benefit at this scale -- and Fargate cannot give Judge0 the cgroup v1 kernel
+  setting it needs at all.
 - Later, if timing fairness matters at real traffic: move off burstable t3 to a
   steady instance type (~$60/mo).
 
 ## DONE — step 1a: Judge0 is running
 
-Server live at `http://16.171.175.7:2358`. See `judge0/SERVER.md` for connection
-details, language IDs, and gotchas. Verified end to end from the Mac:
+**The box described below was replaced on 2026-09-01 and terminated.** Judge0 now
+runs on a Terraform-managed instance reachable only on the private network at
+`http://10.0.1.136:2358`. Its public IP is deliberately not fixed (no Elastic IP)
+and has already changed once, which is harmless because nothing addresses it that
+way. `judge0/SERVER.md` still documents the language IDs and gotchas, which did
+not change. The findings below are what the original hand-built box proved:
 
 | case | verdict |
 |---|---|
@@ -156,18 +169,47 @@ problem for one duel; will matter with real traffic.
 
 ## OPEN — before this is public
 
-- **No HTTPS.** Needs a domain name. Tokens and passwords cross the wire in plain text
-  until then, so no real accounts should exist on it. Caddy or an ALB in front of the
-  gateway once a domain exists.
-- **No backups.** Postgres is a Docker volume on one instance. No snapshots.
-- **Single app instance only.** Duel state and the queue are in memory, so a second
-  instance would not see the first one's queue. Redis is already running for rate limits
-  and is where that state belongs.
-- **No alerting.** Nothing reports that the site is down.
-- **No duel timer enforced.** `max-duration-minutes` is configured but unused.
-- **The judge box saturates at ~3 concurrent submissions** (2 vCPU).
-- **No automated tests.** CI builds and checks SecretGuard; it does not test behaviour.
-  Everything so far has been verified by hand.
+Ordered by what actually blocks a launch.
+
+1. **No HTTPS.** Needs a domain name (~$10/yr); certificates are issued to names,
+   not IP addresses. Passwords cross the wire readable until then, so **no real
+   accounts should be created**. Caddy in front of the gateway is the easy path --
+   it obtains and renews the certificate itself.
+2. **No backups.** Postgres is a Docker volume on one instance, no snapshot. Lose
+   the box and every account, rating and duel goes with it. `pg_dump` to S3 on a
+   schedule is ~an hour and pennies a month. Supabase was considered and rejected:
+   its free tier has no daily backups, and putting the database outside AWS adds
+   20-40ms to every query in a latency-sensitive product.
+3. **Capacity is estimated, never measured.** The judge box runs `COUNT=2` workers
+   on 2 vCPU, so exactly two submissions are judged at once; a third queues.
+   Arithmetic from measured per-language timings puts the ceiling near **20
+   concurrent duels** before queueing decides matches instead of skill. A k6 load
+   test is what turns that into a fact -- and it is also what decides whether the
+   queue in step 7 is worth building at all.
+4. **Single app instance only.** The matchmaking queue and live duel state are in
+   duel-service's memory. A second instance would keep its own queue -- two players
+   could both be waiting, on different instances, and never be matched. **A load
+   balancer today would break matchmaking, not scale it.** Redis is already running
+   and is where that state belongs. This blocks all horizontal scaling.
+5. **No alerting.** Nothing reports that the site is down.
+6. **No duel timer enforced.** `max-duration-minutes` is configured but unused, so
+   a duel can run forever if both players go quiet.
+7. **Barely any tests.** 14: EloTest (8) and TokenServiceTest (6), both pure logic
+   with no database. Everything else is still verified by hand.
+8. **Some problems are unplayable.** A few CodeContests statements contain
+   `<image>` placeholders where the dataset stripped a diagram. Those are unfair in
+   a duel and should be filtered out of the import.
+
+## Operational notes
+
+- **SSH is locked to `operator_cidr`,** and the home IP rotates -- it changed twice
+  in one day. When SSH stops working, that is why:
+  `terraform apply -var="operator_cidr=$(curl -s https://checkip.amazonaws.com)/32"`
+- **`terraform.tfstate` is gitignored and exists only on the laptop.** Lose it and
+  Terraform forgets it owns these servers. Teams solve this by moving state to S3.
+- **`terraform destroy` / `apply` is the cheap way to run this.** AWS bills by the
+  hour, so ~$35/month becomes roughly $4 if the boxes only run while being worked on.
+- Test accounts on the live database: `smoketest01`, `guest-liveA`, `guest-liveB`.
 
 ## OPEN — problem quality pass
 109 problems is plenty to build with, but they are unreviewed. Some will be poor duel
@@ -211,7 +253,8 @@ same shape without changing anything downstream.
 ## Build order
 
 1. **Judge0 reachable + Java client** -- DONE
-   [x] Judge0 running on EC2 at 16.171.175.7:2358 (see judge0/SERVER.md)
+   [x] Judge0 running on EC2 (see judge0/SERVER.md). That first hand-built box
+       was replaced by a Terraform-managed one at step 6 and terminated.
    [x] Java client in judge0-client/ -- Judge0Client.run() returns a Verdict.
        Base URL from JUDGE0_URL env var. Verified against Python/Java/C++.
 
@@ -244,7 +287,27 @@ same shape without changing anything downstream.
    403 without key, full rated duel alice beats bob +20/-20, Elo matches an independent
    implementation exactly.
 
-6. **AWS deploy** — ECS Fargate for our services, EC2 for Judge0, Terraform, CI/CD
+6. **AWS deploy** -- DONE and applied 2026-09-01
+   [x] Two t3.small EC2 boxes, not Fargate. Fargate + RDS + ElastiCache would be
+       ~$100/mo more for no benefit at this scale, and Judge0 needs cgroup v1,
+       which a managed container runtime will not give you.
+   [x] 24 Terraform resources: VPC, subnet, IGW, routing, 2 security groups, key
+       pair, 5 ECR repositories + cleanup policies, IAM role for image pulls,
+       2 instances, 1 Elastic IP
+   [x] Live at http://16.171.123.232 -- register, login, 109 problems, a full
+       guest duel with a real Judge0 verdict, /internal/** 404 from outside
+   [x] Old hand-built judge box terminated; no orphaned volumes or addresses
+   [x] Frontend deployed: Next.js static export behind nginx, served from the
+       gateway's own origin
+
+   Four bugs the deploy found, all fixed at the source:
+   - the judge bootstrap installed docker but not `unzip`, so fetching Judge0
+     failed after the reboot
+   - REGISTRY held a path, but `docker login` authenticates against a *host*;
+     the `versus/` namespace belongs in the compose image references
+   - `sudo -E` preserves HOME=/home/ubuntu, so docker looked for the registry
+     credential in the wrong home -- "Login Succeeded" then every pull failing
+   - the gateway catch-all pointed at duel-service, so the old UI was served
 
 7. **Harden** — queue if load demands it, load test, chaos test, security doc,
    design doc

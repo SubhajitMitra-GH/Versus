@@ -1,0 +1,29 @@
+# Caddy terminates HTTPS and hands everything to the gateway.
+#
+# The certificate is obtained from Let's Encrypt on first start and renewed
+# automatically about every 60 days. There is no renewal cron job to forget,
+# which is the single most common way a hobby deployment's HTTPS dies.
+#
+# Certificates live in the caddy_data volume. If that volume is lost Caddy
+# re-requests them, and Let's Encrypt allows only 5 failures per hour — so the
+# volume matters more than it looks.
+
+verzuz.duckdns.org {
+	encode zstd gzip
+
+	# One upstream. The gateway already knows how to route /api, /ws and the
+	# frontend, so Caddy deliberately makes no routing decisions of its own —
+	# two places deciding where a request goes is how routes drift apart.
+	reverse_proxy gateway:8080 {
+		# The gateway rate-limits per client IP. Without these it would see
+		# Caddy's address for every request and throttle all players as one.
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+# Anyone arriving on the raw IP gets sent to the name, so there is one canonical
+# address and no way to land on a plaintext version by accident.
+http://16.171.123.232 {
+	redir https://verzuz.duckdns.org{uri} permanent
+}

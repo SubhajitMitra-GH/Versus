@@ -113,14 +113,31 @@ services:
       CORS_ORIGINS: ${PUBLIC_ORIGIN:-*}
       RATE_LIMIT_PER_SECOND: ${RATE_LIMIT_PER_SECOND:-20}
       PORT: 8080
-    # The only service reachable from outside. Everything else talks over the internal
-    # docker network and publishes no ports at all.
-    ports:
-      - "80:8080"
+    # No longer published directly — Caddy is the only thing bound to a public
+    # port now, so that it can terminate HTTPS.
+    expose:
+      - "8080"
     deploy:
       resources:
         limits:
           memory: 380M
 
+  # HTTPS. Obtains and renews the Let's Encrypt certificate by itself.
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    depends_on: [gateway]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates persist here. Losing this volume means re-requesting them,
+      # and Let's Encrypt rate-limits failures hard.
+      - caddy_data:/data
+      - caddy_config:/config
+
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:

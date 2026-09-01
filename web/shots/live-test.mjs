@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-const BASE = "http://16.171.123.232";
+const BASE = "https://verzuz.duckdns.org";
 const browser = await chromium.launch();
 const errs = [];
 

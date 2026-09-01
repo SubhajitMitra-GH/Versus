@@ -9,6 +9,7 @@ import com.versus.duel.net.RatingReporter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayDeque;
@@ -46,6 +47,8 @@ public class DuelService {
     private final RatingReporter ratings;
     private final int minRating;
     private final int maxRating;
+    private final long maxDurationMs;
+    private final int maxDurationMinutes;
 
     /** Players waiting for an opponent. FIFO — longest wait gets matched first. */
     private final Deque<PlayerConnection> queue = new ArrayDeque<>();
@@ -64,12 +67,15 @@ public class DuelService {
                        DuelRepository duels,
                        RatingReporter ratings,
                        @Value("${versus.duel.min-rating}") int minRating,
-                       @Value("${versus.duel.max-rating}") int maxRating) {
+                       @Value("${versus.duel.max-rating}") int maxRating,
+                       @Value("${versus.duel.max-duration-minutes}") int maxDurationMinutes) {
         this.judge = judge;
         this.duels = duels;
         this.ratings = ratings;
         this.minRating = minRating;
         this.maxRating = maxRating;
+        this.maxDurationMinutes = maxDurationMinutes;
+        this.maxDurationMs = maxDurationMinutes * 60_000L;
     }
 
     /** A live duel plus its two open sockets. */
@@ -264,6 +270,36 @@ public class DuelService {
 
         log.info("Duel {} won by {} ({}) after {}ms",
                 duel.id(), winner, reason, duel.elapsedMs());
+    }
+
+    /**
+     * Ends duels that have outrun the clock.
+     *
+     * <p>Without this a duel where both players simply walk away lives in memory
+     * forever: both stay marked as being in it, so neither can ever queue again,
+     * and its row never gets an outcome.
+     *
+     * <p>A periodic sweep rather than a timer per duel. One thread reading a map
+     * beats thousands of scheduled futures that all have to be cancelled on the
+     * normal path — and thirty seconds of imprecision against an hour-long limit
+     * costs nothing.
+     *
+     * <p>Ending is safe to race: {@link Duel#finish} is the same gate that stops
+     * two simultaneous correct answers both winning, so a duel solved in the
+     * instant this sweep runs still ends as SOLVED, not ABANDONED.
+     *
+     * <p>No winner, and therefore no rating change. Running out of time proves
+     * nothing about who was better.
+     */
+    @Scheduled(fixedDelay = 30_000)
+    void expireOverrunDuels() {
+        for (LiveDuel live : active.values()) {
+            if (live.duel().elapsedMs() >= maxDurationMs) {
+                log.info("Duel {} hit the {}-minute limit with no winner",
+                        live.duel().id(), maxDurationMinutes);
+                end(live, null, Duel.EndReason.ABANDONED);
+            }
+        }
     }
 
     public Map<String, Object> status() {

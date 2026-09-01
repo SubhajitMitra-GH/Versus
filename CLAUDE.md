@@ -10,7 +10,11 @@ off-the-shelf everywhere else.
 
 ## Stack
 Java 21, Spring Boot 3, Spring Cloud Gateway, Postgres, Redis, Docker,
-AWS (ECS Fargate + EC2 for Judge0), Terraform.
+Terraform. Frontend: Next.js + Tailwind, shipped as a static export.
+AWS: two EC2 boxes, one for the app and one for Judge0. Fargate was
+considered and rejected -- see PLAN.md; it costs ~$100/mo more for no
+benefit at this scale, and Judge0 needs a kernel setting a managed
+container runtime will not give you.
 Code execution: self-hosted Judge0. We do not write our own judge.
 
 ## Build order (do not skip ahead)
@@ -24,8 +28,9 @@ See PLAN.md for full detail, verified facts, and the open decisions.
    No queue yet; add it when load justifies it
 4. Duel service — WebSockets, match state machine, matchmaking. THE PRODUCT
 5. Supporting services — auth, rating, gateway
-6. AWS deploy (incl. Judge0 on EC2) + Terraform + CI/CD
-7. Harden — queue, load test, chaos test, security doc, design doc
+6. AWS deploy (incl. Judge0 on EC2) + Terraform + CI/CD  -- DONE, applied
+7. Harden — HTTPS, backups, load test, Redis duel state, queue if
+   measured, chaos test, security doc  -- IN PROGRESS
 
 ## HOW I WANT YOU TO WORK WITH ME — IMPORTANT
 I am learning this, not shipping it. Follow these strictly:
@@ -48,41 +53,67 @@ I am learning this, not shipping it. Follow these strictly:
 - Ask me a comprehension question when I finish a tricky step.
 
 ## Current status
-Judge0 is LIVE on EC2 (see judge0/SERVER.md). A custom Docker sandbox was built and then deleted once
-we decided to use Judge0 instead. Judge0 was proven NOT to run on this Mac
-(needs cgroup v1, Docker Desktop is v2) — it must live on a Linux server.
-Its config files are ready in judge0/.
 
-STEP 1 DONE. Judge0 runs on EC2; judge0-client/ is a working Java client
-(Judge0Client.run() -> Verdict) verified against Python, Java and C++.
+STEPS 1-5 DONE. Judge0 judging, 109 CodeContests problems (rating 800-1200,
+1,870 hidden tests) loaded into Postgres, judge-service returning real verdicts
+for Python/Java/C++, duel-service running WebSocket matchmaking with live
+opponent progress and first-correct-wins, user-service doing BCrypt + JWT + Elo,
+and a gateway as the single front door.
 
-STEPS 2 AND 3 DONE. 109 CodeContests problems (rating 800-1200, 1,870 hidden tests)
-in problems/, loaded into Postgres by judge-service on startup. judge-service exposes
-GET /api/problems + POST /api/submissions and returns real verdicts for Python, Java
-and C++. Local Postgres on :5433, Redis on :6380 (5432 is taken by another project).
+The compile-per-test slowness is FIXED. WrappedRunner sends one Judge0
+submission carrying the player's code plus every input; it compiles once and
+runs their program per input. Python 21 tests 5.7s -> 0.6s, C++ 27 tests
+16.8s -> 1.7s, Java 27 tests ~37s -> 4.5s. No language restriction needed.
 
-The compile-per-test slowness is FIXED. WrappedRunner sends one Judge0 submission
-carrying the player's code plus every input; it compiles once and runs their program per
-input as a subprocess. Python 21 tests 5.7s -> 0.6s, C++ 27 tests 16.8s -> 1.7s, Java 27
-tests ~37s -> 4.5s. All three languages usable at launch; no restriction needed.
+STEP 6 DONE AND APPLIED (2026-09-01). The stack is live on AWS.
 
-STEP 4 DONE. duel-service (port 8082) has WebSocket matchmaking, live opponent progress,
-first-correct-wins, forfeit on disconnect, and a playable UI at http://localhost:8082.
-Owns the `duel` Postgres schema; judge-service owns `public`.
+    site        http://16.171.123.232      (Elastic IP, fixed)
+    judge0      http://10.0.1.136:2358     (private only; its PUBLIC ip is
+                                            dynamic and has already changed once)
+    registry    283923228394.dkr.ecr.eu-north-1.amazonaws.com/versus/<service>
+    region      eu-north-1, ~$35/month against $200 of credits
 
-STEP 5 DONE. user-service (:8083) does register/login with BCrypt + JWT and Elo ratings;
-versus-auth is the shared token library; gateway (:8080) is the single front door.
-duel-service now takes identity from the token, guests play unrated. Attribution is in
-the UI. Everything is reachable through http://localhost:8080.
+24 Terraform resources: VPC, subnet, internet gateway, routing, two security
+groups, an SSH key pair, 5 ECR repositories with cleanup policies, an IAM role
+for image pulls, two t3.small instances and an Elastic IP. The old hand-built
+judge box (16.171.175.7) has been terminated; no orphaned volumes or addresses.
 
-STEP 6 BUILT (not applied). deploy/ has a Dockerfile, production compose, Terraform for
-two EC2 boxes + ECR + networking, bootstrap and deploy scripts, and GitHub Actions.
-Rate limiting and configurable CORS are in; SecretGuard makes prod refuse to boot on a
-placeholder secret. The whole stack was verified running in containers locally --
-register, login, a rated duel, and 429 on rate-limit breach.
+Verified on the live box: register, login, /users/me, 109 problems served,
+a full guest-vs-guest duel matched over WebSocket with a real Judge0 verdict,
+/internal/** returning 404 from outside, and Judge0 unreachable from the
+internet.
 
-`terraform apply` has NOT been run: it costs money and creates public infrastructure,
-so that is Subhajit's call. See deploy/README.md.
+FRONTEND DONE. web/ is a Next.js 16 + Tailwind 4 app: a landing page, sign in,
+and the duel screen, with CodeMirror 6 as the editor. Design is white + frosted
+glass in Poppins/Montserrat -- the blur is not decoration, it marks the opponent
+panel, whose progress you can read and whose code you never can. See
+web/DESIGN.md. It ships as a STATIC EXPORT behind nginx (about 10 MB, versus a
+Node server the 2 GB box cannot spare) and is served from the gateway's own
+origin, so every API call is relative and there is no CORS or build-time URL to
+keep in step.
 
-NEXT: step 7 -- harden. Also still missing: HTTPS (needs a domain), backups, alerting,
-and any automated tests at all.
+TESTS EXIST, BARELY. 14 of them: EloTest (8) and TokenServiceTest (6). Both are
+pure logic, no database. Everything else is still verified by hand.
+
+NEXT: step 7 -- harden. In priority order:
+  1. HTTPS. Needs a domain (~$10/yr), then Caddy. Until then passwords cross
+     the wire in plain text and NO REAL ACCOUNTS should be created.
+  2. Backups. Postgres is a Docker volume on one instance with no snapshot.
+     pg_dump to S3 is about an hour of work.
+  3. Load test (k6). The ceiling is estimated at ~20 concurrent duels from
+     component timings, never measured. The judge box runs 2 workers on 2 vCPU,
+     so exactly 2 submissions are judged at once -- that is the binding limit.
+  4. Move duel state (queue + live duels) from duel-service memory into Redis.
+     Until then a second app instance would keep its own queue and matchmaking
+     would silently break, so horizontal scaling is impossible.
+  5. Alerting, the unenforced duel timer, chaos test, security doc.
+
+Operational notes worth keeping:
+  - SSH is locked to operator_cidr. Subhajit's IP changes often (twice in one
+    day). When SSH stops working:
+    terraform apply -var="operator_cidr=$(curl -s https://checkip.amazonaws.com)/32"
+  - terraform.tfstate is gitignored and exists ONLY on the laptop. Losing it
+    means Terraform forgets it owns these servers.
+  - terraform destroy / apply is the cheap way to run this: ~$35/month becomes
+    roughly $4 if the boxes only run while being worked on.
+  - Test accounts on the live database: smoketest01, guest-liveA, guest-liveB.

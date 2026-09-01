@@ -44,7 +44,9 @@ versus:
     min-rating: ${DUEL_MIN_RATING:800}
     max-rating: ${DUEL_MAX_RATING:1000}
     # A duel with nobody submitting cannot run forever; it ends and is recorded abandoned.
-    max-duration-minutes: 30
+    # Hard ceiling on a duel. Enforced by DuelService.expireOverrunDuels;
+    # before that it was configured and silently ignored.
+    max-duration-minutes: ${DUEL_MAX_MINUTES:60}
 
 logging:
   level:

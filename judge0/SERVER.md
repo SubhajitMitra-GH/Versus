@@ -4,22 +4,42 @@ Working as of 2026-08-28. Verified: Python, Java, C++ all return correct verdict
 
 ## Connection
 
+Judge0 is managed by Terraform since 2026-09-01. The original hand-built box at
+`16.171.175.7` has been terminated.
+
 | | |
 |---|---|
-| Public IP | `16.171.175.7` |
+| API (from the app box) | `http://10.0.1.136:2358` |
+| Public IP | **not fixed** — no Elastic IP, so it changes. Never hard-code it. |
 | Region | Europe (Stockholm) `eu-north-1` |
-| API | `http://16.171.175.7:2358` |
-| SSH key | `~/Downloads/judge0-key.pem` (chmod 400 — move somewhere safer than Downloads) |
-| Instance | t3.small, Ubuntu 24.04, x86_64, 30 GB |
-| Security group | `launch-wizard-1` (sg-00ae0738a683754b1) — ports 22 + 2358, source "My IP" only |
+| SSH key | `~/.ssh/id_ed25519` |
+| Instance | t3.small, Ubuntu 24.04, x86_64, 30 GB, cgroup v1 |
+| Security group | `versus-judge` — port 2358 from the app box only, port 22 from `operator_cidr` only |
+
+**The private IP is the one that matters.** The app box reaches Judge0 over the
+VPC, and that address is stable. Judge0 is not reachable from the internet at all
+— by design, since it runs untrusted code.
 
 ## Log in
 
-    ssh -i ~/Downloads/judge0-key.pem ubuntu@16.171.175.7
+Get the current public address first; it drifts.
+
+    cd deploy/terraform
+    terraform output -raw judge_public_ip
+
+    ssh -i ~/.ssh/id_ed25519 ubuntu@$(terraform output -raw judge_public_ip)
+
+If SSH hangs, it is almost always your own IP having rotated — the security group
+only admits `operator_cidr`:
+
+    terraform apply -var="operator_cidr=$(curl -s https://checkip.amazonaws.com)/32"
 
 ## Health check
 
-    curl http://16.171.175.7:2358/about
+From the app box (the only place that can reach it):
+
+    ssh -i ~/.ssh/id_ed25519 ubuntu@16.171.123.232 \
+      'curl -s http://10.0.1.136:2358/about'
 
 ## Manage Judge0 (on the server)
 

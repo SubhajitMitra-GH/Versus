@@ -23,7 +23,7 @@ done
 
 echo "==> copying compose file, env and problems"
 $SSH 'mkdir -p /opt/versus/deploy'
-scp -i "$SSH_KEY" "$HERE/docker-compose.prod.yml" "$HERE/.env" ubuntu@"$APP_IP":/opt/versus/deploy/
+scp -i "$SSH_KEY" "$HERE/docker-compose.prod.yml" "$HERE/Caddyfile" "$HERE/.env" ubuntu@"$APP_IP":/opt/versus/deploy/
 $SSH 'chmod 600 /opt/versus/deploy/.env'
 # Problems are files, not part of any image — so a problem set update needs no rebuild.
 rsync -az --delete -e "ssh -i $SSH_KEY" "$HERE/../problems/" ubuntu@"$APP_IP":/opt/versus/problems/

@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 
 @Configuration
@@ -27,7 +28,17 @@ public class RateLimitConfig {
     KeyResolver clientIpKeyResolver() {
         return (ServerWebExchange exchange) -> {
             InetSocketAddress address = exchange.getRequest().getRemoteAddress();
-            return Mono.just(address == null ? "unknown" : address.getAddress().getHostAddress());
+            if (address == null) {
+                return Mono.just("unknown");
+            }
+            // Behind a reverse proxy, forward-headers-strategy makes Spring rebuild the
+            // remote address from X-Forwarded-For as an UNRESOLVED InetSocketAddress:
+            // only the host string is set and getAddress() returns null. Calling
+            // getHostAddress() on it threw a NullPointerException on every request the
+            // moment Caddy was put in front, which is exactly when it mattered.
+            InetAddress resolved = address.getAddress();
+            String key = resolved != null ? resolved.getHostAddress() : address.getHostString();
+            return Mono.just(key == null || key.isBlank() ? "unknown" : key);
         };
     }
 }
