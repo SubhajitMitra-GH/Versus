@@ -1,6 +1,14 @@
 spring:
   application:
     name: duel-service
+  data:
+    redis:
+      # Holds the matchmaking queue, who is in which duel, and the channels instances use
+      # to reach each other's sockets. Locally the container publishes 6379 on 6380; in
+      # production REDIS_HOST is the compose service name and the port is the default.
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+      timeout: 2s
   datasource:
     # Its own schema, not just its own tables. judge-service owns "public"; this service
     # owns "duel" and cannot see the other's tables without qualifying them — the service

@@ -34,6 +34,16 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
+        <!--
+            Redis client. The queue and live duel state move out of this process's memory
+            and into Redis so a second instance sees the same queue, and so Redis pub/sub
+            can carry messages between instances. Not reactive: this service is a plain
+            servlet app, unlike the gateway.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.versus</groupId>
             <artifactId>versus-auth</artifactId>

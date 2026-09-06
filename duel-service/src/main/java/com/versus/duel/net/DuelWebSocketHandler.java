@@ -38,14 +38,17 @@ public class DuelWebSocketHandler extends TextWebSocketHandler {
 
     private final DuelService duels;
     private final TokenService tokens;
+    private final InstanceBus bus;
     private final boolean allowGuests;
     private final Map<String, PlayerConnection> connections = new ConcurrentHashMap<>();
 
     public DuelWebSocketHandler(DuelService duels,
                                 TokenService tokens,
+                                InstanceBus bus,
                                 @Value("${versus.auth.allow-guests}") boolean allowGuests) {
         this.duels = duels;
         this.tokens = tokens;
+        this.bus = bus;
         this.allowGuests = allowGuests;
     }
 
@@ -89,6 +92,9 @@ public class DuelWebSocketHandler extends TextWebSocketHandler {
 
         PlayerConnection connection = new PlayerConnection(player, session, authenticated);
         connections.put(session.getId(), connection);
+        // Records in Redis that this player's socket lives on this instance, so another
+        // instance knows where to forward messages meant for them.
+        bus.register(connection);
         connection.send(Map.of("type", "CONNECTED", "player", player, "rated", authenticated));
         log.info("{} connected ({})", player, authenticated ? "signed in" : "guest");
     }
@@ -134,8 +140,10 @@ public class DuelWebSocketHandler extends TextWebSocketHandler {
         PlayerConnection connection = connections.remove(session.getId());
         if (connection != null) {
             // Leaving mid-duel hands the win to the opponent, which is the only fair
-            // reading of closing the tab while someone is racing you.
+            // reading of closing the tab while someone is racing you. Done before
+            // unregistering, so the duel's owner can still be looked up.
             duels.leave(connection);
+            bus.unregister(connection);
             log.info("{} disconnected ({})", connection.player(), status.getCode());
         }
     }

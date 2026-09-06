@@ -27,7 +27,8 @@ services:
   redis:
     image: redis:7.2.4
     restart: always
-    # Holds the gateway's rate-limit counters. Not published; only the gateway needs it.
+    # Holds the gateway's rate-limit counters, and duel-service's matchmaking queue and
+    # cross-instance channels. Not published; only other containers reach it.
     deploy:
       resources:
         limits:
@@ -74,6 +75,7 @@ services:
     restart: always
     depends_on:
       postgres: { condition: service_healthy }
+      redis: { condition: service_started }
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/versus?currentSchema=duel
       DB_USER: versus
@@ -84,6 +86,11 @@ services:
       INTERNAL_API_KEY: ${INTERNAL_API_KEY}
       ALLOW_GUESTS: ${ALLOW_GUESTS:-true}
       CORS_ORIGINS: ${PUBLIC_ORIGIN:-*}
+      # The matchmaking queue, who is in which duel, and the channels instances use to
+      # reach each other's sockets. Same Redis the gateway uses for rate limiting; the
+      # key prefixes keep them apart.
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
       PORT: 8082
     deploy:
       resources:

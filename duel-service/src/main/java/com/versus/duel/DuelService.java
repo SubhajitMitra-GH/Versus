@@ -3,17 +3,17 @@ package com.versus.duel;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.versus.duel.domain.Duel;
 import com.versus.duel.domain.DuelRepository;
+import com.versus.duel.net.InstanceBus;
 import com.versus.duel.net.JudgeClient;
 import com.versus.duel.net.PlayerConnection;
 import com.versus.duel.net.RatingReporter;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,41 +21,45 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Matchmaking and the duel state machine. This is the product.
+ * Matchmaking and the life of a duel.
  *
  * <p>Two players wait, get paired on the same problem, and race. The first correct answer
  * wins. While they work, each sees the other's attempts land — not their code, only
  * whether it passed and how far it got.
  *
- * <h2>Why state is in memory</h2>
- * A duel lives for minutes and every transition is pushed to two live sockets. Persisting
- * each step would add database latency to the one thing that has to feel immediate. The
- * database records outcomes and attempts, which is what history and ratings need.
+ * <h2>Where state lives</h2>
+ * The queue, and the record of who is in which duel, are in Redis ({@link DuelState}) so
+ * that every instance sees the same ones. The duel object itself stays in the memory of
+ * the instance that created it, because a duel is a few minutes of fast back-and-forth and
+ * a round trip to Redis on every transition would tax the one thing that must feel
+ * immediate.
  *
- * <p>The cost is that duels do not survive a restart, and a second instance of this
- * service would not see the first one's queue. Both become real at step 6 — the fix is
- * Redis for the queue and for match state, which is why Redis is already in the compose
- * file.
+ * <p>That instance is the duel's <em>owner</em>. Only it may judge an attempt or end the
+ * duel. Anything that happens to a player on another instance — a submission, a
+ * disconnect — is forwarded to the owner over {@link InstanceBus}, and its messages come
+ * back the same way. This is what lets two instances run at once.
+ *
+ * <p>The remaining cost is that a duel does not survive its owner restarting. So do the
+ * sockets, so today that changes nothing; it starts to matter only once players can
+ * reconnect to a duel in progress.
  */
 @Service
-public class DuelService {
+public class DuelService implements InstanceBus.RemoteCommands {
 
     private static final Logger log = LoggerFactory.getLogger(DuelService.class);
 
     private final JudgeClient judge;
     private final DuelRepository duels;
     private final RatingReporter ratings;
+    private final DuelState state;
+    private final InstanceBus bus;
     private final int minRating;
     private final int maxRating;
     private final long maxDurationMs;
     private final int maxDurationMinutes;
 
-    /** Players waiting for an opponent. FIFO — longest wait gets matched first. */
-    private final Deque<PlayerConnection> queue = new ArrayDeque<>();
-
-    /** Live duels by id, and the duel each player is currently in. */
-    private final Map<Long, LiveDuel> active = new ConcurrentHashMap<>();
-    private final Map<String, Long> playerDuels = new ConcurrentHashMap<>();
+    /** Duels this instance owns. Not shared — that is the point of ownership. */
+    private final Map<Long, LiveDuel> owned = new ConcurrentHashMap<>();
 
     /**
      * Judging takes 0.6-5s. Doing it on the WebSocket thread would freeze that player's
@@ -66,60 +70,70 @@ public class DuelService {
     public DuelService(JudgeClient judge,
                        DuelRepository duels,
                        RatingReporter ratings,
+                       DuelState state,
+                       InstanceBus bus,
                        @Value("${versus.duel.min-rating}") int minRating,
                        @Value("${versus.duel.max-rating}") int maxRating,
                        @Value("${versus.duel.max-duration-minutes}") int maxDurationMinutes) {
         this.judge = judge;
         this.duels = duels;
         this.ratings = ratings;
+        this.state = state;
+        this.bus = bus;
         this.minRating = minRating;
         this.maxRating = maxRating;
         this.maxDurationMinutes = maxDurationMinutes;
         this.maxDurationMs = maxDurationMinutes * 60_000L;
     }
 
-    /** A live duel plus its two open sockets. */
-    private record LiveDuel(Duel duel, PlayerConnection a, PlayerConnection b) {
-        PlayerConnection connectionFor(String player) {
-            return a.player().equals(player) ? a : b;
-        }
+    /** Registered after construction: the bus calls back into this service. */
+    @PostConstruct
+    void bindToBus() {
+        bus.bind(this);
+    }
 
-        PlayerConnection opponentConnectionOf(String player) {
-            return a.player().equals(player) ? b : a;
+    /**
+     * A player, without their socket.
+     *
+     * <p>Only one instance holds a given player's connection, so a duel cannot hold two
+     * {@code PlayerConnection}s any more. It holds names, and messages are addressed by
+     * name. The rated flag travels with the name because the owning instance has to know
+     * whether the result moves anyone's rating, and it may never have seen this player.
+     */
+    private record Player(String name, boolean rated) {}
+
+    private record LiveDuel(Duel duel, Player a, Player b) {
+        Player opponentOf(String player) {
+            return a.name().equals(player) ? b : a;
         }
     }
 
     /**
      * Puts a player in the queue, pairing them if someone is already waiting.
      *
-     * <p>Synchronized on the queue: two players can arrive on different threads at the
-     * same instant, and without this both could be told they are waiting while each is
-     * the other's match.
+     * <p>No lock here any more. Matching is a single Redis script that pops a waiting
+     * player or enqueues this one, and Redis runs it to completion before serving anyone
+     * else — so the race that {@code synchronized} used to guard is now handled for every
+     * instance at once, not just this one.
      */
     public void join(PlayerConnection player) {
-        if (playerDuels.containsKey(player.player())) {
+        if (state.duelOf(player.player()) != null) {
             player.send(Map.of("type", "ERROR", "message", "You are already in a duel"));
             return;
         }
 
-        PlayerConnection opponent = null;
-        synchronized (queue) {
-            queue.removeIf(waiting -> waiting.player().equals(player.player()));
-            while (!queue.isEmpty() && !queue.peek().isOpen()) {
-                queue.poll();       // drop players who closed the tab while waiting
-            }
-            if (queue.isEmpty()) {
-                queue.add(player);
-                player.send(Map.of("type", "QUEUED", "waiting", queue.size()));
-                log.info("{} queued ({} waiting)", player.player(), queue.size());
-                return;
-            }
-            opponent = queue.poll();
+        String opponent = state.matchOrQueue(player.player());
+        if (opponent == null) {
+            player.send(Map.of("type", "QUEUED", "waiting", state.waiting()));
+            log.info("{} queued ({} waiting)", player.player(), state.waiting());
+            return;
         }
-        startDuel(opponent, player);
+
+        startDuel(new Player(opponent, state.isAuthenticated(opponent)),
+                  new Player(player.player(), player.isAuthenticated()));
     }
 
-    private void startDuel(PlayerConnection a, PlayerConnection b) {
+    private void startDuel(Player a, Player b) {
         JsonNode problem;
         try {
             problem = judge.randomProblem(minRating, maxRating);
@@ -127,65 +141,86 @@ public class DuelService {
             log.error("Could not fetch a problem, returning both players to the queue", e);
             Map<String, Object> error = Map.of(
                     "type", "ERROR", "message", "Could not start a duel — the judge is unavailable");
-            a.send(error);
-            b.send(error);
+            bus.send(a.name(), error);
+            bus.send(b.name(), error);
             return;
         }
 
         String slug = problem.path("slug").asText();
-        long id = duels.create(slug, a.player(), b.player());
-        Duel duel = new Duel(id, slug, a.player(), b.player());
+        long id = duels.create(slug, a.name(), b.name());
+        Duel duel = new Duel(id, slug, a.name(), b.name());
 
-        active.put(id, new LiveDuel(duel, a, b));
-        playerDuels.put(a.player(), id);
-        playerDuels.put(b.player(), id);
+        owned.put(id, new LiveDuel(duel, a, b));
+        state.duelStarted(id, a.name(), b.name(), bus.instanceId());
 
         JsonNode full = judge.problem(slug);
-        sendMatchFound(a, duel, b.player(), full);
-        sendMatchFound(b, duel, a.player(), full);
+        sendMatchFound(a.name(), duel, b.name(), full);
+        sendMatchFound(b.name(), duel, a.name(), full);
 
-        log.info("Duel {} started: {} vs {} on {}", id, a.player(), b.player(), slug);
+        log.info("Duel {} started on instance {}: {} vs {} on {}",
+                id, bus.instanceId(), a.name(), b.name(), slug);
     }
 
-    private void sendMatchFound(PlayerConnection to, Duel duel, String opponent, JsonNode problem) {
+    private void sendMatchFound(String to, Duel duel, String opponent, JsonNode problem) {
         Map<String, Object> message = new LinkedHashMap<>();
         message.put("type", "MATCH_FOUND");
         message.put("duelId", duel.id());
         message.put("opponent", opponent);
         message.put("problem", problem.path("problem"));
         message.put("examples", problem.path("examples"));
-        to.send(message);
+        bus.send(to, message);
     }
 
     /**
-     * Judges an attempt and, if it is correct, ends the duel.
+     * A submission from a player connected to this instance.
      *
-     * <p>Runs off the socket thread — judging is slow, and a blocked socket cannot deliver
-     * the very messages this player needs.
+     * <p>If this instance owns the duel it judges it. If not, it hands it to the instance
+     * that does, and the verdict comes back over the bus. Either way the player sees
+     * JUDGING immediately, from the instance holding their socket.
      */
     public void submit(PlayerConnection player, String language, String sourceCode) {
-        Long duelId = playerDuels.get(player.player());
-        LiveDuel live = duelId == null ? null : active.get(duelId);
+        Long duelId = state.duelOf(player.player());
+        String owner = duelId == null ? null : state.ownerOf(duelId);
 
-        if (live == null || live.duel().state() == Duel.State.FINISHED) {
+        if (owner == null) {
             player.send(Map.of("type", "ERROR", "message", "You are not in an active duel"));
             return;
         }
 
         player.send(Map.of("type", "JUDGING"));
+
+        if (owner.equals(bus.instanceId())) {
+            submit(player.player(), language, sourceCode);
+        } else {
+            bus.forwardSubmit(owner, player.player(), language, sourceCode);
+        }
+    }
+
+    /**
+     * A submission for a duel this instance owns — either from a local player, or
+     * forwarded from the instance holding that player's socket.
+     */
+    @Override
+    public void submit(String player, String language, String sourceCode) {
+        Long duelId = state.duelOf(player);
+        LiveDuel live = duelId == null ? null : owned.get(duelId);
+
+        if (live == null || live.duel().state() == Duel.State.FINISHED) {
+            bus.send(player, Map.of("type", "ERROR", "message", "You are not in an active duel"));
+            return;
+        }
         judging.submit(() -> judgeAttempt(live, player, language, sourceCode));
     }
 
-    private void judgeAttempt(LiveDuel live, PlayerConnection player,
-                              String language, String sourceCode) {
+    private void judgeAttempt(LiveDuel live, String player, String language, String sourceCode) {
         Duel duel = live.duel();
         JsonNode result;
         try {
-            result = judge.judge(duel.problemSlug(), language, sourceCode, player.player());
+            result = judge.judge(duel.problemSlug(), language, sourceCode, player);
         } catch (JudgeClient.JudgeUnavailableException e) {
-            log.error("Judging failed for {} in duel {}", player.player(), duel.id(), e);
+            log.error("Judging failed for {} in duel {}", player, duel.id(), e);
             // The judge being down is our fault. Say so, and do not count the attempt.
-            player.send(Map.of("type", "ERROR",
+            bus.send(player, Map.of("type", "ERROR",
                     "message", "The judge is unavailable — that attempt was not counted"));
             return;
         }
@@ -195,7 +230,7 @@ public class DuelService {
         int total = result.path("testsTotal").asInt();
         int atMs = duel.elapsedMs();
 
-        duels.recordAttempt(duel.id(), player.player(), verdict, passed, total,
+        duels.recordAttempt(duel.id(), player, verdict, passed, total,
                 result.path("submissionId").isNull() ? null : result.path("submissionId").asLong(), atMs);
 
         Map<String, Object> own = new LinkedHashMap<>();
@@ -205,11 +240,11 @@ public class DuelService {
         own.put("testsTotal", total);
         own.put("failureMessage", result.path("failureMessage").asText(null));
         own.put("judgedInMs", result.path("judgedInMs").asInt());
-        player.send(own);
+        bus.send(player, own);
 
         // The opponent sees that an attempt happened and how far it got — never the code.
         // That is the tension the game runs on: you can see them closing in on you.
-        live.opponentConnectionOf(player.player()).send(Map.of(
+        bus.send(live.opponentOf(player).name(), Map.of(
                 "type", "OPPONENT_PROGRESS",
                 "verdict", verdict,
                 "testsPassed", passed,
@@ -217,30 +252,47 @@ public class DuelService {
                 "atMs", atMs));
 
         if ("ACCEPTED".equals(verdict)) {
-            end(live, player.player(), Duel.EndReason.SOLVED);
+            end(live, player, Duel.EndReason.SOLVED);
         }
     }
 
-    /** A player disconnected. If their duel is still running, the other one wins. */
+    /** A player disconnected from this instance. */
     public void leave(PlayerConnection player) {
-        synchronized (queue) {
-            queue.removeIf(waiting -> waiting.player().equals(player.player()));
-        }
+        state.leaveQueue(player.player());
 
-        Long duelId = playerDuels.get(player.player());
-        LiveDuel live = duelId == null ? null : active.get(duelId);
-        if (live == null || live.duel().state() == Duel.State.FINISHED) {
-            playerDuels.remove(player.player());
+        Long duelId = state.duelOf(player.player());
+        String owner = duelId == null ? null : state.ownerOf(duelId);
+        if (owner == null) {
             return;
         }
-        end(live, live.duel().opponentOf(player.player()), Duel.EndReason.FORFEIT);
+        if (owner.equals(bus.instanceId())) {
+            leave(player.player());
+        } else {
+            bus.forwardLeave(owner, player.player());
+        }
+    }
+
+    /**
+     * A player left a duel this instance owns. The other one wins — the only fair reading
+     * of closing the tab while someone is racing you.
+     */
+    @Override
+    public void leave(String player) {
+        Long duelId = state.duelOf(player);
+        LiveDuel live = duelId == null ? null : owned.get(duelId);
+        if (live == null || live.duel().state() == Duel.State.FINISHED) {
+            return;
+        }
+        end(live, live.opponentOf(player).name(), Duel.EndReason.FORFEIT);
     }
 
     /**
      * Ends a duel and tells both players.
      *
      * <p>{@link Duel#finish} is the gate: two correct submissions milliseconds apart on
-     * different threads would otherwise both be declared the winner.
+     * different threads would otherwise both be declared the winner. It stays a plain
+     * in-process lock because only the owning instance ever calls this, so there is only
+     * ever one process racing with itself.
      */
     private void end(LiveDuel live, String winner, Duel.EndReason reason) {
         Duel duel = live.duel();
@@ -249,14 +301,13 @@ public class DuelService {
         }
 
         duels.finish(duel.id(), winner, reason);
-        active.remove(duel.id());
-        playerDuels.remove(duel.playerA());
-        playerDuels.remove(duel.playerB());
+        owned.remove(duel.id());
+        state.duelEnded(duel.id(), duel.playerA(), duel.playerB());
 
-        for (PlayerConnection connection : new PlayerConnection[]{live.a(), live.b()}) {
-            connection.send(Map.of(
+        for (Player player : new Player[]{live.a(), live.b()}) {
+            bus.send(player.name(), Map.of(
                     "type", "MATCH_OVER",
-                    "won", connection.player().equals(winner),
+                    "won", player.name().equals(winner),
                     "winner", winner == null ? "" : winner,
                     "reason", reason.name(),
                     "durationMs", duel.elapsedMs()));
@@ -264,7 +315,7 @@ public class DuelService {
         // Only a duel between two signed-in players can move ratings. Sent after the
         // players have already been told the result, so a slow user-service never delays
         // the one message they are waiting for.
-        if (winner != null && live.a().isAuthenticated() && live.b().isAuthenticated()) {
+        if (winner != null && live.a().rated() && live.b().rated()) {
             ratings.report(duel.id(), winner, duel.opponentOf(winner));
         }
 
@@ -279,21 +330,15 @@ public class DuelService {
      * forever: both stay marked as being in it, so neither can ever queue again,
      * and its row never gets an outcome.
      *
-     * <p>A periodic sweep rather than a timer per duel. One thread reading a map
-     * beats thousands of scheduled futures that all have to be cancelled on the
-     * normal path — and thirty seconds of imprecision against an hour-long limit
-     * costs nothing.
-     *
-     * <p>Ending is safe to race: {@link Duel#finish} is the same gate that stops
-     * two simultaneous correct answers both winning, so a duel solved in the
-     * instant this sweep runs still ends as SOLVED, not ABANDONED.
+     * <p>Each instance sweeps only the duels it owns, so with several running the work
+     * divides itself and no two instances ever try to end the same duel.
      *
      * <p>No winner, and therefore no rating change. Running out of time proves
      * nothing about who was better.
      */
     @Scheduled(fixedDelay = 30_000)
     void expireOverrunDuels() {
-        for (LiveDuel live : active.values()) {
+        for (LiveDuel live : owned.values()) {
             if (live.duel().elapsedMs() >= maxDurationMs) {
                 log.info("Duel {} hit the {}-minute limit with no winner",
                         live.duel().id(), maxDurationMinutes);
@@ -302,9 +347,8 @@ public class DuelService {
         }
     }
 
+    /** Counts come from Redis, so they describe the whole cluster and not just this box. */
     public Map<String, Object> status() {
-        synchronized (queue) {
-            return Map.of("waiting", queue.size(), "activeDuels", active.size());
-        }
+        return Map.of("waiting", state.waiting(), "activeDuels", state.activeDuels());
     }
 }
