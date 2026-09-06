@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+#
+# versus — day-to-day control of the AWS deployment.
+#
+#   ./deploy/versus off      stop the servers   (~$35/mo -> ~$5/mo)
+#   ./deploy/versus on       start them again
+#   ./deploy/versus status   what is running, and is the site up
+#   ./deploy/versus unlock   re-open SSH after your IP rotates
+#
+# Stopping is not destroying. The disks survive, so the database, the problems
+# and the HTTPS certificate are all still there when you switch back on. The app
+# box holds an Elastic IP, so verzuz.duckdns.org keeps pointing at the right
+# place, and private IPs are fixed for an instance's life, so the app can still
+# reach Judge0.
+#
+# `terraform destroy` is a different thing entirely: it deletes the disks, the
+# container images (force_delete = true) and the Elastic IP. Use it when you are
+# finished with the project, not when you are finished for the day.
+
+set -euo pipefail
+
+REGION="eu-north-1"
+SITE="https://verzuz.duckdns.org"
+TF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/terraform" && pwd)"
+
+# aws and terraform were installed to ~/.local/bin, which is not always on PATH.
+export PATH="$HOME/.local/bin:$PATH"
+
+# Found by tag rather than hard-coded id, so this keeps working if the instances
+# are ever rebuilt.
+instance_ids() {
+  aws ec2 describe-instances --region "$REGION" \
+    --filters "Name=tag:Name,Values=versus-app,versus-judge" \
+              "Name=instance-state-name,Values=pending,running,stopping,stopped" \
+    --query 'Reservations[].Instances[].InstanceId' --output text
+}
+
+show_status() {
+  aws ec2 describe-instances --region "$REGION" \
+    --filters "Name=tag:Name,Values=versus-app,versus-judge" \
+              "Name=instance-state-name,Values=pending,running,stopping,stopped" \
+    --query 'Reservations[].Instances[].{Name:Tags[?Key==`Name`]|[0].Value,State:State.Name,IP:PublicIpAddress}' \
+    --output table
+}
+
+case "${1:-status}" in
+
+  off)
+    ids=$(instance_ids)
+    [ -z "$ids" ] && { echo "No instances found. Already destroyed?"; exit 1; }
+    echo "==> stopping: $ids"
+    aws ec2 stop-instances --region "$REGION" --instance-ids $ids \
+      --query 'StoppingInstances[].{Id:InstanceId,To:CurrentState.Name}' --output table
+    echo
+    echo "Compute charges stop once they reach 'stopped' (about a minute)."
+    echo "You keep paying ~\$5/month for the disks, which is what preserves"
+    echo "your database. Switch back on with: ./deploy/versus on"
+    ;;
+
+  on)
+    ids=$(instance_ids)
+    [ -z "$ids" ] && { echo "No instances found. Run terraform apply first."; exit 1; }
+    echo "==> starting: $ids"
+    aws ec2 start-instances --region "$REGION" --instance-ids $ids >/dev/null
+    aws ec2 wait instance-running --region "$REGION" --instance-ids $ids
+    echo "    instances running. Waiting for the services to boot..."
+
+    # Docker is enabled on boot and every container is restart:always, so nothing
+    # needs deploying — it just takes the JVMs a couple of minutes to come up.
+    for i in $(seq 1 40); do
+      code=$(curl -s -m 8 -o /dev/null -w "%{http_code}" "$SITE/health" 2>/dev/null || true)
+      if [ "$code" = "200" ]; then
+        echo
+        echo "UP: $SITE"
+        curl -s -m 8 "$SITE/health"; echo
+        exit 0
+      fi
+      printf '\r    waiting... %ds' $((i * 6))
+      sleep 6
+    done
+    echo
+    echo "Did not answer within four minutes. Have a look with:"
+    echo "  ssh -i ~/.ssh/id_ed25519 ubuntu@\$(cd $TF_DIR && terraform output -raw app_public_ip)"
+    exit 1
+    ;;
+
+  status)
+    show_status
+    # curl prints 000 AND exits non-zero when it cannot connect, so a plain
+    # `|| echo` appends its message to the 000 rather than replacing it.
+    code="$(curl -s -m 8 -o /dev/null -w '%{http_code}' "$SITE/" 2>/dev/null || true)"
+    case "$code" in
+      200) echo "site: up ($SITE)" ;;
+      000|"") echo "site: not answering (expected while stopped)" ;;
+      *) echo "site: answering $code — running but unhealthy" ;;
+    esac
+
+    # JMESPath needs backticks around a numeric literal, and the shell eats them
+    # whatever the quoting — so the port is picked out in python instead.
+    mine="$(curl -s -m 8 https://checkip.amazonaws.com 2>/dev/null || echo unknown)"
+    allowed="$(aws ec2 describe-security-groups --region "$REGION" \
+        --filters Name=group-name,Values=versus-app --output json 2>/dev/null \
+      | python3 -c 'import sys,json
+d=json.load(sys.stdin)
+for g in d["SecurityGroups"]:
+    for r in g["IpPermissions"]:
+        if r.get("FromPort")==22:
+            print(",".join(x["CidrIp"] for x in r["IpRanges"]))' 2>/dev/null)"
+
+    echo "your ip:    $mine"
+    echo "ssh allows: ${allowed:-none}"
+    if [ "$allowed" = "${mine}/32" ]; then
+      echo "            SSH is open to you."
+    else
+      echo "            LOCKED OUT — run: ./deploy/versus unlock"
+    fi
+    ;;
+
+  unlock)
+    # The security group admits exactly one address, and home IPs rotate. This is
+    # the fix, and it goes through Terraform so the files stay true to reality
+    # rather than drifting from a console edit.
+    ip=$(curl -s https://checkip.amazonaws.com)
+    echo "==> opening SSH to ${ip}/32"
+    cd "$TF_DIR"
+    terraform apply -auto-approve -var="operator_cidr=${ip}/32"
+    ;;
+
+  *)
+    sed -n '3,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 1
+    ;;
+esac

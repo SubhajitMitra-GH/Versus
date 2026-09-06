@@ -16,6 +16,20 @@ spring:
           predicates:
             - Path=/api/problems/**,/api/submissions/**
 
+        # judge-service's own health check. It reports whether Judge0 is reachable,
+        # which is the one thing the browser cannot find out for itself: the judge
+        # box has no public address. The UI polls this to know the judge is alive
+        # before a player wastes a submission on it.
+        #
+        # judge-service serves this at /health, but /health above already belongs to
+        # duel-service, so the path is rewritten on the way through.
+        - id: judge-health
+          uri: ${JUDGE_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/judge/health
+          filters:
+            - RewritePath=/api/judge/health, /health
+
         # The WebSocket. Spring Cloud Gateway upgrades this automatically as long as the
         # route matches; no extra configuration needed.
         - id: duel-websocket
